@@ -215,6 +215,20 @@ const EFFECTS=[
 const CATALOG={hand:HANDS,glove:GLOVES,effect:EFFECTS};
 
 </script>
+<style>body.tv-in-song,body.tv-in-song .canvas,body.tv-in-song #game{cursor:none!important}
+body.tv-in-song .canvas:focus{outline:none}
+body.tv-in-song #game .hudcontrols button{cursor:pointer}
+body.tv-in-song #game .songinfo,body.tv-in-song #game .hudscore{pointer-events:none}
+.tv-mode .dialog .tv-proof .test-pair{margin:.65em 0;gap:.75em}
+.tv-mode .tv-proof .test-pair>div{padding:.46em .3em}
+.tv-mode .tv-proof .test-pair b{margin:.28em 0 0}
+.tv-mode .tv-proof .test-pair span{font-size:1.55em;top:.12em}
+.tv-mode .tv-proof #tvStatus{line-height:1.25;min-height:2.5em;margin:.45em auto}
+.tv-mode .tv-proof button{display:block;width:100%;margin-top:.5em;min-height:2.5em}
+.tv-mode .tv-proof #checkHint{margin:.4em 0}
+.tv-mode .tv-proof .registered{background:#193433;color:#b1ffe5}
+@media(max-height:620px){.tv-mode .dialog .tv-proof{font-size:14px;padding:0}.tv-mode .tv-proof .test-pair kbd{font-size:18px}.tv-mode .tv-proof h2{font-size:19px}.tv-mode .tv-proof button{padding:.38em}.tv-mode .tv-proof #tvStatus{font-size:14px}}
+</style>
 </head>
 <body>
 <canvas id="canvas" class="canvas" aria-hidden="true"></canvas>
@@ -223,8 +237,8 @@ const CATALOG={hand:HANDS,glove:GLOVES,effect:EFFECTS};
 <div class="topnav"><div class="brand"><div class="mark"><span>◆</span></div> BEATLANDS</div><div class="nav-actions"><button id="inventory" aria-label="Инвентарь и магазин">Инвентарь · <span class="shards" id="shardcount">◆ 150</span></button></div></div>
 <div class="menu-grid"><div class="hero"><h1>BEATLANDS<span>SHADOW RHYTHM</span></h1><p>Твоя музыка становится миром. Лови каждый акцент, открывай новые облики и сражайся с хранителями ритма.</p><div class="mini-guide"><span class="keycap">D</span><span class="keycap">F</span><span class="keycap">J</span><span class="keycap">K</span><span class="guide-spacer"></span>или касания по дорожкам</div><div id="tvGuide" hidden>
  <div class="tv-sequence"><span><kbd class="ice" id="guideL">←</kbd> Левая</span><span><kbd class="rose" id="guideR">→</kbd> Правая</span></div>
- <div class="tv-legend"><kbd id="guideOK">OK</kbd> Выбор и пауза</div>
- <p>На белой линии нажми один раз. Длинные плитки удерживаются сами.</p>
+ <div class="tv-legend"><kbd id="guideOK">OK</kbd> Выбор</div>
+ <p>Стрелки двигают курсор? Перед стартом выбери «Играть одной кнопкой OK».</p>
 </div>
 <div class="hero-inventory"><canvas id="heroskin" width="48" height="48"></canvas><div><b id="hero-set">Пилигрим</b><small>Активный облик</small></div></div></div>
 <div class="panel">
@@ -285,12 +299,7 @@ function syncTvGuide(){
  const pad=tvInput==='pad';
  $('guideL').textContent=pad?'L1':'←';$('guideR').textContent=pad?'R1':'→';$('guideOK').textContent=pad?'A / Start':'OK';
  if(settings.tv){
-  $('bottomtip').textContent=pad?'L1 и R1   ·   Start — пауза   ·   Автоудержание':'← и →   ·   OK — пауза   ·   Автоудержание';
-  if(modal==='tvcheck'){
-   $('checkLKey').textContent=pad?'L1':'←';$('checkRKey').textContent=pad?'R1':'→';
-   $('checkHint').textContent=pad?'Нажми L1 и R1 по очереди. Для старта нажми A.':'Нажми ← и → по очереди. Для старта нажми OK.';
-   $('checkPlayKey').textContent=pad?'A':'OK';
-  }
+  $('bottomtip').textContent=tvLegend();
  }
 }
 function selectTvInput(mode){
@@ -300,7 +309,7 @@ function selectTvInput(mode){
 function tvPauseInfo(){
  if(!session?.tv)return '';
  const rate=session.sampleFps?Math.round(session.sampleFps)+' FPS · ':'';
- return '<p class="tv-pause-help">'+(tvInput==='pad'?'L1 / R1 — удар · Start — пауза':'← / → — удар · OK — пауза')+'<br>Длинные плитки удерживаются сами.</p><p class="tiny">'+rate+cv.width+' × '+cv.height+(settings.lite||session.reduced?' · Лёгкая графика':' · Авто')+'</p>'
+ return '<p class="tv-pause-help">'+tvLegend()+'<br>Длинные плитки удерживаются сами.</p><p class="tiny">'+rate+cv.width+' × '+cv.height+(settings.lite||session.reduced?' · Лёгкая графика':' · Авто')+'</p>'
 }
 function addLiteSetting(){
  const el=document.createElement('div');el.className='setting';
@@ -310,21 +319,103 @@ function addLiteSetting(){
   if(settings.tv)settings.tvLite=settings.lite;else settings.normalLite=settings.lite;
   reducedThisVisit=false;if(session){session.reduced=false;session.windowStart=session.slowSpans=0}syncTvGuide();saveSettings()};
 }
+let tvMode='arrows',probeMode='arrows';
+const tvPairs={arrows:['←','→'],digits:['1','3'],keyboard:['D','K'],pad:['L1','R1'],one:['OK','OK']};
+function tvCursor(active){
+ const playing=!!(active&&session?.tv);
+ document.body.classList.toggle('tv-in-song',playing);
+ if(playing){
+  cv.setAttribute('tabindex','-1');
+  try{cv.focus({preventScroll:true})}catch{cv.focus?.()}
+ }
+}
+function tvNames(){
+ if(session?.tvMode==='one')return tvPairs.one;
+ return tvPairs[tvInput==='pad'?'pad':session?.tvMode||tvMode]||tvPairs.arrows
+}
+function tvLegend(){
+ if(session?.tvMode==='one')return 'OK в ритм для обеих рук · Назад или ⏸ для паузы';
+ const keys=tvNames();
+ return keys[0]+' и '+keys[1]+' · '+(tvInput==='pad'?'Start':'OK')+' для паузы · Автоудержание'
+}
 function openTvCheck(){
- tvChecked=[false,false];
- openModal('tvcheck','<section class="tv-check"><h2>Проверь управление</h2><p id="checkHint"></p>'+
+ tvChecked=[false,false];probeMode=tvInput==='pad'?'pad':'arrows';
+ openModal('tvcheck','<section class="tv-check tv-proof"><h2>Проверь пульт</h2>'+
+ '<p id="checkHint">Нажми ← и →. Если двигается курсор, попробуй 1 и 3.</p>'+
  '<div class="test-pair"><div id="checkL" class="ice"><kbd id="checkLKey">←</kbd><b>Левая</b><span>◇</span></div><div id="checkR" class="rose"><kbd id="checkRKey">→</kbd><b>Правая</b><span>◇</span></div></div>'+
- '<p id="tvStatus" aria-live="polite">Лови центр плитки на белой линии.<br>Для длинной плитки тоже хватит одного нажатия.</p>'+
- '<button class="primary wide" id="tvPlay"><b id="checkPlayKey">OK</b> Начать трек</button><button class="wide" id="tvCancel">В меню</button></section>');
- syncTvGuide();$('tvPlay').onclick=()=>{tvConfirmed=true;startGame()};
+ '<p id="tvStatus" aria-live="polite">Нет двух галочек? Жми OK в такт. Игра сама выберет руку.</p>'+
+ '<button class="primary wide" id="tvPlay" disabled hidden>Начать</button>'+
+ '<button class="wide primary" id="tvSingle">Играть одной кнопкой OK</button>'+
+ '<button class="wide" id="tvCancel">В меню</button></section>');
+ syncTvGuide();paintProbe();
+ const run=mode=>{
+   if(modal!=='tvcheck'||page!=='menu')return;
+   tvMode=mode;tvConfirmed=true;return startGame()
+ };
+ $('tvPlay').onclick=()=>tvChecked.every(Boolean)&&run(probeMode);
+ $('tvSingle').onclick=()=>run('one');
  $('tvCancel').onclick=()=>{closeModal();focusControl($('start'))};
+ focusControl($('tvSingle'))
 }
-function testTvLane(i){
- const el=$(i?'checkR':'checkL');if(!el)return;
- tvChecked[i]=true;el.classList.add('registered','test-lit');el.querySelector('span').textContent='✓';
+function paintProbe(){
+ const pair=tvPairs[probeMode],ready=tvChecked.every(Boolean);
+ $('checkLKey').textContent=pair[0];$('checkRKey').textContent=pair[1];
+ $('checkHint').textContent=probeMode==='pad'?'Нажми L1 и R1, затем A для старта.':'Нажми ← и →. Если двигается курсор, попробуй 1 и 3.';
+ for(let i=0;i<2;i++){
+  const el=$(i?'checkR':'checkL');el.classList.toggle('registered',tvChecked[i]);
+  el.querySelector('span').textContent=tvChecked[i]?'✓':'◇'
+ }
+ $('tvPlay').disabled=$('tvPlay').hidden=!ready;
+ $('tvPlay').textContent='Играть на '+pair[0]+' и '+pair[1];
+ $('tvSingle').classList.toggle('primary',!ready);
+ $('tvStatus').textContent=ready?'Обе кнопки работают. Длинные плитки удерживаются сами.':'Нет двух галочек? Жми OK в такт. Игра сама выберет руку.'
+}
+function testTvLane(i,method='pad'){
+ if(modal!=='tvcheck')return;
+ if(probeMode!==method){tvChecked=[false,false];probeMode=method}
+ tvChecked[i]=true;paintProbe();
+ const el=$(i?'checkR':'checkL');el.classList.add('test-lit');
  clearTimeout(tvCheckTimer[i]);tvCheckTimer[i]=setTimeout(()=>el.classList.remove('test-lit'),185);
- if(tvChecked.every(Boolean))$('tvStatus').innerHTML='Обе кнопки работают. Начинай в ритм после отсчёта.<br>Длинные плитки удерживаются сами.';
+ focusControl(tvChecked.every(Boolean)?$('tvPlay'):$('tvSingle'))
 }
+function tvDigit(e){
+ const s=String(e.code||'').match(/^(Digit|Numpad)(1|3)$/);
+ const key=s?s[2]:e.key,num=e.keyCode||e.which;
+ if(key==='1'||num===49||num===97)return 0;
+ if(key==='3'||num===51||num===99)return 1;
+ return -1
+}
+function inputTime(eventTime){
+ const lag=performance.now()-eventTime;
+ return songTime()-(Number.isFinite(lag)&&lag>=0&&lag<=80?Math.min(.050,lag/1000):0)
+}
+// Pick a lane only. The normal hit window, score, penalties and holds still apply.
+function oneHit(type,eventTime){
+ const s=session;
+ if(!s?.tv||s.tvMode!=='one'||page!=='playing'||performance.now()<inputLockUntil)return;
+ const now=performance.now(),since=now-(s.lastOk??-Infinity);
+ // Some browsers deliver OK as keydown, pointerdown, mousedown and click in succession.
+ if(since<42||type!==s.okType&&(since<68||type==='click'&&since<380||type==='mousedown'&&s.okType==='pointerdown'&&since<320))return;
+ s.lastOk=now;s.okType=type;
+ const t=inputTime(eventTime);
+ let lane=-1,best=Infinity,free=0;
+ for(let i=0;i<s.lanes;i++){
+  if(s.activeHolds[i]&&s.activeHolds[i].end>t)continue;
+  free=i;
+  const q=s.queues[i];
+  for(let j=s.queuePos[i];j<q.length&&q[j].t<=t+HIT_WINDOW;j++){
+   const n=q[j],d=Math.abs(n.t-t);
+   if(!n.state&&d<=HIT_WINDOW+1e-8&&d<best){best=d;lane=i}
+  }
+ }
+ remoteHit(lane<0?free:lane,eventTime)
+}
+function tvClick(e){
+ if(page!=='playing'||!session?.tv||session.tvMode!=='one'||e.button>0||e.target?.closest?.('button,a,input,select,textarea'))return;
+ e.preventDefault();e.stopPropagation?.();oneHit(e.type,e.timeStamp)
+}
+for(const type of ['pointerdown','mousedown','click'])document.addEventListener(type,tvClick,{capture:true,passive:false});
+
 const saveSettings=()=>{needPaint=true;store.set('settings',settings)};
 const DIFF=[{name:'Чилл',lanes:2,keys:['D','K'],codes:['KeyD','KeyK']},{name:'Поток',lanes:4,keys:['D','F','J','K'],codes:['KeyD','KeyF','KeyJ','KeyK']},{name:'Эксперт',lanes:4,keys:['D','F','J','K'],codes:['KeyD','KeyF','KeyJ','KeyK']},{name:'Дуэт',lanes:2,keys:['D','K'],codes:['KeyD','KeyK']}];
 const THEMES=WORLDS.map(w=>w.ru);
@@ -873,7 +964,7 @@ function pollGamepad(){
   if(modal==='tvcheck'){
    if(pressed('left')||pressed('b4'))testTvLane(0);
    if(pressed('right')||pressed('b5'))testTvLane(1);
-   if(pressed('down'))focusControl($('tvCancel'));if(pressed('up'))focusControl($('tvPlay'))
+   if(pressed('down'))focusControl($('tvCancel'));if(pressed('up'))focusControl(tvChecked.every(Boolean)?$('tvPlay'):$('tvSingle'))
   }else{
    for(let k in padDirs)if(pressed(k)){
     const el=document.activeElement,sign=k==='right'?1:k==='left'?-1:0;
@@ -895,7 +986,7 @@ function updateMeta(){
  $('duration').textContent=fmt(track.buffer.duration);
  let tempos=(track.analysis.tempoMap||[]).map(x=>60/x[1]),min=tempos.length?Math.min(...tempos):track.analysis.bpm,max=tempos.length?Math.max(...tempos):track.analysis.bpm;$('bpm').textContent=track.analysis.regular?(max-min>9?'≈ '+Math.round(min)+'–'+Math.round(max)+' BPM':'≈ '+track.analysis.bpm+' BPM'):'Свободный ритм';
  $('notecount').textContent=num((settings.tv?tvChart(track.charts[settings.diff]):track.charts[settings.diff]).length)+' плиток · '+(settings.tv?tvChart(track.charts[settings.diff]):track.charts[settings.diff]).filter(n=>n.end).length+' длинных';$('start').disabled=!track.charts[settings.diff].length;
- const best=store.get('record:v5:'+track.key+':'+settings.diff+':'+Number(settings.challenge)+(settings.tv?':tv':''),null);if(best){$('bestmenu').hidden=false;$('bestmenu').textContent='Личный рекорд: '+num(best.score)+' · '+best.acc.toFixed(1)+'%'}
+ const best=store.get('record:v5:'+track.key+':'+settings.diff+':'+Number(settings.challenge)+(settings.tv?(tvMode==='one'?':tv:ok':':tv'):''),null);if(best){$('bestmenu').hidden=false;$('bestmenu').textContent='Личный рекорд: '+num(best.score)+' · '+best.acc.toFixed(1)+'%'}
 }
 function syncSettings(){
  if(settings.tv&&!([0,3].includes(settings.diff)))settings.diff=3;
@@ -981,7 +1072,7 @@ function playAt(pos,delay){
 }
 function makeSession(){
  const diff=settings.diff,lanes=DIFF[diff].lanes,chart=(settings.tv?tvChart(track.charts[diff]):track.charts[diff]).map(n=>({...n,state:0}));
- return {diff,lanes,chart,tv:settings.tv,reduced:settings.tv&&reducedThisVisit,challenge:settings.challenge,hp:100,failed:false,finalTime:0,endStarted:0,activeHolds:Array(lanes).fill(null),inputs:Array.from({length:lanes},()=>new Set()),laneFeedback:Array(lanes).fill(null),danceHit:Array(lanes).fill(-100),danceMiss:Array(lanes).fill(-100),holdCompleted:0,holdFailed:0,errors:[],queues:Array.from({length:lanes},(_,i)=>chart.filter(n=>n.lane===i)),queuePos:Array(lanes).fill(0),missIndex:0,drawIndex:0,score:0,combo:0,maxCombo:0,counts:[0,0,0,0],extras:0,resolved:0,hitWeight:0,laneFX:Array(lanes).fill(0),laneMiss:Array(lanes).fill(0),judgment:'',judgeColor:'#fff',judgeAt:-100,particles:[],rings:[],lastScene:-1,chapterAt:-100,energy:0,beatFlash:0,beatIndex:0,startedAt:performance.now(),ended:false};
+ return {diff,lanes,chart,tvMode:settings.tv?tvMode:'',tv:settings.tv,reduced:settings.tv&&reducedThisVisit,challenge:settings.challenge,hp:100,failed:false,finalTime:0,endStarted:0,activeHolds:Array(lanes).fill(null),inputs:Array.from({length:lanes},()=>new Set()),laneFeedback:Array(lanes).fill(null),danceHit:Array(lanes).fill(-100),danceMiss:Array(lanes).fill(-100),holdCompleted:0,holdFailed:0,errors:[],queues:Array.from({length:lanes},(_,i)=>chart.filter(n=>n.lane===i)),queuePos:Array(lanes).fill(0),missIndex:0,drawIndex:0,score:0,combo:0,maxCombo:0,counts:[0,0,0,0],extras:0,resolved:0,hitWeight:0,laneFX:Array(lanes).fill(0),laneMiss:Array(lanes).fill(0),judgment:'',judgeColor:'#fff',judgeAt:-100,particles:[],rings:[],lastScene:-1,chapterAt:-100,energy:0,beatFlash:0,beatIndex:0,startedAt:performance.now(),ended:false};
 }
 async function startGame(){
  if(!track||!track.charts[settings.diff].length||page==='starting')return;
@@ -989,11 +1080,12 @@ async function startGame(){
    openTvCheck();return
  }
  page='starting';$('start').disabled=true;
- try{await wakeAudio();if(!track)throw Error('Выбери трек.');closeModal();session=makeSession();clearInputs();$('menu').hidden=true;$('game').hidden=false;page='playing';document.activeElement?.blur?.();$('playingtitle').textContent=track.name;$('bottomtip').textContent=session.tv?'← / → — пульт · OK — пауза · длинные плитки: одно нажатие':(session.lanes===2?'D · K':'D · F · J · K')+' · Длинная плитка — держи до конца · Esc — пауза';syncTvGuide();lastHud=0;
+ try{await wakeAudio();if(!track)throw Error('Выбери трек.');closeModal();session=makeSession();clearInputs();$('menu').hidden=true;$('game').hidden=false;page='playing';document.activeElement?.blur?.();tvCursor(true);$('playingtitle').textContent=track.name;$('bottomtip').textContent=session.tv?'← / → — пульт · OK — пауза · длинные плитки: одно нажатие':(session.lanes===2?'D · K':'D · F · J · K')+' · Длинная плитка — держи до конца · Esc — пауза';syncTvGuide();lastHud=0;
   const period=clamp(track.analysis.period||.5,.32,1),first=(track.analysis.grid||[])[0]?.[0]||0,phase=((first%period)+period)%period;session.countIn={period,phase};playAt(0,Math.max(period*4+.24,2.1/settings.speed+.25));inputLockUntil=performance.now()+150;updateHUD(true)
- }catch(e){page='menu';$('menu').hidden=false;$('game').hidden=true;$('start').disabled=!track;setStatus(e.message||'Не удалось запустить звук.',true)}
+ }catch(e){tvCursor(false);page='menu';$('menu').hidden=false;$('game').hidden=true;$('start').disabled=!track;setStatus(e.message||'Не удалось запустить звук.',true)}
 }
 function gotoMenu(){
+ tvCursor(false);tvConfirmed=false;
  stopSource();clearInputs();session=null;page='menu';closeModal();$('game').hidden=true;$('menu').hidden=false;$('start').disabled=!track;syncSettings();if(settings.tv)focusControl(track?$('start'):$('demotrack'))
 }
 function accuracy(){if(!session)return 100;let denom=session.resolved+session.extras*.2;return denom?session.hitWeight/denom*100:100}
@@ -1082,7 +1174,7 @@ function expireNotes(t){
 }
 function hitLane(lane,eventTime){
  if(page!=='playing'||!session||performance.now()<inputLockUntil||lane<0||lane>=session.lanes||(startOffset>0&&rawTime()<startOffset))return;
- let eventDelta=performance.now()-eventTime,eventLag=Number.isFinite(eventDelta)&&eventDelta>=0&&eventDelta<=80?Math.min(.050,eventDelta/1000):0;let t=songTime()-eventLag;if(t<-.16||t>track.buffer.duration+.12)return;
+ let t=inputTime(eventTime);if(t<-.16||t>track.buffer.duration+.12)return;
  const s=session,q=s.queues[lane];expireNotes(t);if(s.challenge&&s.hp<=0){finishGame(true,t);return}
  if(s.activeHolds[lane])return;
  let k=s.queuePos[lane];while(k<q.length&&q[k].state)k++;s.queuePos[lane]=k;
@@ -1118,7 +1210,7 @@ function clearInputs(pause=false){
 function pauseGame(){
  if(page!=='playing'||!session)return;
  if(session.tv)session.pauseTime=songTime();
- pausedRaw=startOffset>0?Math.max(startOffset,rawTime()):rawTime();page='paused';stopSource();clearInputs(true);updateHUD(true);showPause()
+ pausedRaw=startOffset>0?Math.max(startOffset,rawTime()):rawTime();page='paused';tvCursor(false);stopSource();clearInputs(true);updateHUD(true);showPause()
 }
 async function resumeGame(){
  if(page!=='paused')return;try{
@@ -1128,7 +1220,7 @@ async function resumeGame(){
    session.resumeFloor=p>0?session.pauseTime:null;
   }if(p<0)playAt(0,Math.max(.15,-p));else playAt(Math.min(p,track.buffer.duration),session.tv?.78:1.25);
   for(let n of session.activeHolds){if(n){n.resumePending=true;n.resumeUntil=p-audibleLatency()-settings.offset/1000+.25}}
-  page='playing';inputLockUntil=performance.now()+150;held.clear()
+  page='playing';tvCursor(true);inputLockUntil=performance.now()+150;held.clear()
  }catch{showPause('Не удалось возобновить звук. Попробуй ещё раз.')}
 }
 function finishGame(failed=false,at=track.buffer.duration){
@@ -1140,7 +1232,7 @@ function finishGame(failed=false,at=track.buffer.duration){
   if(s.challenge&&s.hp<=0)failed=true;
  }
  s.failed=!!failed;s.finalTime=clamp(at,0,track.buffer.duration);s.endStarted=performance.now();s.resultOpened=false;
- stopSource();page='result';clearInputs();updateHUD(true);
+ stopSource();page='result';tvCursor(false);clearInputs();updateHUD(true);
  if(!settings.fx){s.resultOpened=true;showResult()}
 }
 function openModal(type,html){
@@ -1160,7 +1252,7 @@ function showPause(msg=''){
 }
 function escapeText(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showResult(){
- const s=session,acc=accuracy(),grade=acc>=98?'S+':acc>=93?'S':acc>=85?'A':acc>=72?'B':acc>=55?'C':'D',key='record:v5:'+track.key+':'+s.diff+':'+Number(s.challenge)+(s.tv?':tv':''),old=store.get(key,null),record=!s.failed&&(!old||s.score>old.score);
+ const s=session,acc=accuracy(),grade=acc>=98?'S+':acc>=93?'S':acc>=85?'A':acc>=72?'B':acc>=55?'C':'D',key='record:v5:'+track.key+':'+s.diff+':'+Number(s.challenge)+(s.tv?(s.tvMode==='one'?':tv:ok':':tv'):''),old=store.get(key,null),record=!s.failed&&(!old||s.score>old.score);
  if(record)store.set(key,{score:s.score,acc,combo:s.maxCombo});
  const labels=['Идеально','В ритме','Хорошо','Мимо'],counts=s.counts;let errors=s.errors.slice().sort((a,b)=>a-b),med=errors.length?errors[Math.floor(errors.length/2)]:0,shift=errors.length>=10&&Math.abs(med)>.035?'<p class="tiny">Типичный сдвиг: '+(med>0?'позже ':'раньше ')+Math.round(Math.abs(med)*1000)+' мс. В настройках можно поправить синхронизацию.</p>':'';
  openModal('result','<h2>'+(s.failed?'Ритм потерян':'Трек пройден!')+'</h2><p class="pause-caption">'+escapeText(track.name)+' · '+DIFF[s.diff].name+(record?' · Новый рекорд':'')+(s.failed?' · '+Math.round(s.finalTime/track.buffer.duration*100)+'% трека':'')+'</p><div class="result-grade '+(s.failed?'failed':'won')+'">'+(s.failed?'↻':grade)+'</div><div class="scores"><div><b>'+num(s.score)+'</b><small>Очки</small></div><div><b>'+acc.toFixed(1)+'%</b><small>Точность</small></div><div><b>'+s.maxCombo+'</b><small>Макс. комбо</small></div></div><div class="distribution">'+counts.map((n,i)=>'<i style="width:'+n/Math.max(1,s.chart.length)*100+'%;background:'+GRADE_COLORS[i]+'"></i>').join('')+'</div><div class="result-breakdown">'+counts.map((n,i)=>'<span><i style="background:'+GRADE_COLORS[i]+'"></i>'+labels[i]+' '+n+'</span>').join('')+(s.extras?'<span>Лишние '+s.extras+'</span>':'')+'</div>'+((s.holdCompleted+s.holdFailed)?'<p class="tiny">Удержания: '+s.holdCompleted+' / '+(s.holdCompleted+s.holdFailed)+'</p>':'')+shift+'<button class="primary wide" id="retry">Ещё раз ↻</button><button class="wide" id="resultmenu">Выбрать другой трек</button>');
@@ -1188,6 +1280,18 @@ document.addEventListener('keydown',e=>{
  const code=remoteKey(e),direction=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(code);
  const textField=e.target.matches?.('input,select,textarea'),numeric=e.target.matches?.('input[type=range],input[type=checkbox],select');
  if(settings.tv&&(direction||code==='Enter'||code==='Escape'))selectTvInput('remote');
+ if(settings.tv&&(page==='playing'||modal==='tvcheck')){
+  const digit=tvDigit(e),lane=digit>=0?digit:code==='ArrowLeft'||code==='KeyD'?0:code==='ArrowRight'||code==='KeyK'?1:-1;
+  if(lane>=0&&(modal==='tvcheck'||digit>=0)){
+   e.preventDefault();if(e.repeat)return;
+   if(modal==='tvcheck')testTvLane(lane,digit>=0?'digits':code.startsWith('Key')?'keyboard':'arrows');
+   else remoteHit(lane,e.timeStamp);
+   return
+  }
+  if(page==='playing'&&session?.tvMode==='one'&&code==='Enter'){
+   e.preventDefault();if(!e.repeat)oneHit('keydown',e.timeStamp);return
+  }
+ }
  if(settings.tv&&e.repeat&&['Escape','Enter','Space','MediaPlayPause'].includes(code)){e.preventDefault();return}
  if(code==='Escape'||(settings.tv&&code==='MediaPlayPause')){
   if(modal&&!['pause','result'].includes(modal)){if(page==='paused')showPause();else closeModal();e.preventDefault();return}
@@ -1206,9 +1310,6 @@ document.addEventListener('keydown',e=>{
   if(l<0&&session.lanes===2)l=['ArrowLeft','ArrowRight'].indexOf(code);
   if(l>=0){e.preventDefault();if(!e.repeat&&!held.has(code)){held.add(code);if(session.tv)remoteHit(l,e.timeStamp);else pressLane(l,'k:'+code,e.timeStamp)}}return
  }
- if(settings.tv&&modal==='tvcheck'&&(code==='ArrowLeft'||code==='ArrowRight'||code==='KeyD'||code==='KeyK')){
-  e.preventDefault();if(!e.repeat)testTvLane(code==='ArrowLeft'||code==='KeyD'?0:1);return
- }
  if(settings.tv&&numeric&&modal==='settings'){
    const el=e.target;
    if((code==='ArrowLeft'||code==='ArrowRight')&&el.matches('select,input[type=range]')){
@@ -1225,7 +1326,7 @@ document.addEventListener('keydown',e=>{
  if(direction&&(!textField||((numeric||settings.tv)&&['ArrowUp','ArrowDown'].includes(code)))){e.preventDefault();remoteFocus(code);return}
  if(e.repeat||textField||e.target.matches?.('button,[role="button"]'))return;
  if(page==='menu'&&!modal&&code==='Enter'&&track){e.preventDefault();startGame()}
-});
+},{capture:true,passive:false});
 
 document.addEventListener('keyup',e=>{
  const code=remoteKey(e);held.delete(code);if(!session)return;let l=DIFF[session.diff].codes.indexOf(code);if(l<0&&session.lanes===2)l=['ArrowLeft','ArrowRight'].indexOf(code);if(l>=0){e.preventDefault?.();releaseLane(l,'k:'+code)}
@@ -1316,8 +1417,8 @@ function openShop(tab=shopTab){
  if($('ownedfilter'))$('ownedfilter').onclick=()=>{shopOnlyOwned=!shopOnlyOwned;openShop(tab)};
  $('shopclose').onclick=closeModal;if($('shopback'))$('shopback').onclick=closeModal;$('dialog').querySelector('[data-tab='+tab+']')?.focus({preventScroll:true});
 }
-function recordKey(s){return 'record:v5:'+track.key+':'+s.diff+':'+Number(s.challenge)+(s.tv?':tv':'')}
-function ghostKey(s){return 'ghost:shadow:v1:'+track.key+':'+s.diff+':'+Number(s.challenge)+(s.tv?':tv':'')}
+function recordKey(s){return 'record:v5:'+track.key+':'+s.diff+':'+Number(s.challenge)+(s.tv?(s.tvMode==='one'?':tv:ok':':tv'):'')}
+function ghostKey(s){return 'ghost:shadow:v1:'+track.key+':'+s.diff+':'+Number(s.challenge)+(s.tv?(s.tvMode==='one'?':tv:ok':':tv'):'')}
 const baseMakeSession=makeSession;makeSession=function(){
  const s=baseMakeSession();s.boss=track.boss||null;s.rareWorld=Math.random()<.14;s.trace=[];s.visitedWorlds=new Set();s.bossHit=[0,0,0];s.bossTotal=[0,0,0];s.equip=equipped();s.setBonus=completeSet(s.equip);
  const oldTrace=store.get(ghostKey(s),null);
@@ -1387,7 +1488,7 @@ const oldSettings=openSettings;openSettings=function(from='menu'){
 };
 const baseGotoMenu=gotoMenu;gotoMenu=function(){baseGotoMenu();$('bossinfo').hidden=true};
 showHelp=function(){
- openModal('help','<h2>Как играть</h2><p>Нажми, когда белая риска в центре плитки совпадёт с неподвижной белой линией. Держи длинную плитку до совмещения её хвоста с линией. Руки не перекрывают момент удара.</p><p><strong>ПК:</strong> D и K (или ← →), либо D F J K на четырёх дорожках. На телефоне касайся нижней части нужной дорожки. На ТВ стрелки ← →, OK — пауза. Пульт удерживает длинные плитки автоматически.</p><p><strong>Shards:</strong> награда за точность, длительность и сложность завершённого трека. От 20 сек и 16 плиток, точность от 60%. Покупки только за заработанные осколки.</p><p><strong>Ритм-боссы:</strong> три фазы с разными музыкальными рисунками. Попадания разрушают защиту. Для победы нужно не менее указанного процента урона и 55% в каждой фазе.</p><p>В настройках есть скорость, задержка звука, прямые дорожки, призрак и эффекты.</p><button id="helpclose" class="wide primary">Понятно</button>');$('helpclose').onclick=closeModal;
+ openModal('help','<h2>Как играть</h2><p>Нажми, когда белая риска в центре плитки совпадёт с неподвижной белой линией. Держи длинную плитку до совмещения её хвоста с линией. Руки не перекрывают момент удара.</p><p><strong>ПК:</strong> D и K (или ← →), либо D F J K на четырёх дорожках. На телефоне касайся нижней части нужной дорожки. На ТВ проверь ← и → или 1 и 3. С двумя кнопками OK ставит игру на паузу. В режиме одной кнопки нажимай OK в ритм любой дорожки. Для паузы нажми «Назад» или ⏸. Пульт удерживает длинные плитки автоматически.</p><p><strong>Shards:</strong> награда за точность, длительность и сложность завершённого трека. От 20 сек и 16 плиток, точность от 60%. Покупки только за заработанные осколки.</p><p><strong>Ритм-боссы:</strong> три фазы с разными музыкальными рисунками. Попадания разрушают защиту. Для победы нужно не менее указанного процента урона и 55% в каждой фазе.</p><p>В настройках есть скорость, задержка звука, прямые дорожки, призрак и эффекты.</p><button id="helpclose" class="wide primary">Понятно</button>');$('helpclose').onclick=closeModal;
 };$('help').onclick=showHelp;$('settings').onclick=()=>openSettings();
 function openBosses(){
  openModal('bosses','<h2>Хранители ритма</h2><p>Три фазы, музыкальные атаки и защита босса. Победа: точные попадания ≥ порога, не менее 55% в каждой фазе. Shards ×1,35.</p><div class="level-picker">'+BOSSES.map((b,i)=>'<button data-boss="'+i+'" class="level-card"><span class="level-art"><canvas width="64" height="64" data-bossart="'+i+'"></canvas></span><span class="level-label"><b>'+b.name+'</b><small>'+b.ru+' · '+Math.round(b.threshold*100)+'% защиты'+(profile.stats.bosses.includes(b.id)?' · Побеждён':'')+'</small></span><strong>▶</strong></button>').join('')+'</div><button id="bossclose" class="wide">Назад</button>');
@@ -1716,7 +1817,7 @@ function drawTvKey(g,i,lw,pressed){
  rect(ctx,left-2,top-2,size+4,size+4,'#0c101b');
  rect(ctx,left,top,size,size,col);rect(ctx,left+2,top+2,size-4,size-4,pressed?col:'#151c2a');
  const ink=pressed?'#111829':col;
- if(tvInput==='pad')label(i===0?'L1':'R1',cx,cy,size*.45,ink);
+ if(tvInput==='pad'||session.tvMode!=='arrows')label(tvNames()[i],cx,cy,size*.45,ink);
  else{
   const d=Math.max(2,Math.round(size/13));
   rect(ctx,cx-d*3.4,cy-d,7*d,2*d,ink);
@@ -1730,7 +1831,7 @@ function drawHands(g,t,pulse){
   // Sprite remains completely below fixed receptor, even on a small landscape screen.
   size=Math.max(25,Math.min(size,H-y-(s.tv&&W>H?H*.058:22)));ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite(eq,pressed?1:0,ascended,i%2===1),Math.round(x-size/2),Math.round(y),Math.round(size),Math.round(size));
   if(s.tv&&W>H)drawTvKey(g,i,lw,pressed||s.laneFX[i]>.35);
-  else label(s.tv?(i===0?'←':'→'):DIFF[s.diff].keys[i],x,Math.min(H-25,y+size+7),Math.max(12,Math.min(20,lw*.10)),colorFor(g,i),'center',800);
+  else label(s.tv?tvNames()[i]:DIFF[s.diff].keys[i],x,Math.min(H-25,y+size+7),Math.max(12,Math.min(20,lw*.10)),colorFor(g,i),'center',800);
  }
 }
 function drawEffects(g,dt,t){
@@ -1877,7 +1978,7 @@ function gameFrame(timestamp){
 // Input: lower half has generous lane hitboxes. Pointer timestamps and independent IDs
 // are used, so chords/holds work with multitouch; release always goes to the original lane.
 cv.addEventListener('pointerdown',e=>{
- if(page!=='playing'||!session)return;e.preventDefault();
+ if(page!=='playing'||!session||session.tvMode==='one')return;e.preventDefault();
  const b=cv.getBoundingClientRect(),g=geometry(),x=(e.clientX-b.left)*W/b.width,y=(e.clientY-b.top)*H/b.height;
  if(y<g.top||y>H)return;let z=clamp((y-g.top)/g.depth,0,1),width=g.width*proj(g,z).scale;
  if(y>=g.hit-45)width=W<660?W:g.width*1.10;
