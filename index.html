@@ -23,6 +23,109 @@
 @media(max-width:770px){.hudscore{padding:3px 6px;min-width:90px}.boss-info,.tv-mode .boss-info{top:77px;padding:4px 6px}.shop-sticky{top:-15px}.boss-info small{font-size:10px}.boss-info strong{font-size:10px}}
 @media(max-height:500px){.boss-info,.tv-mode .boss-info{top:70px;padding:2px 6px}.boss-info small{display:none}.hudscore strong{font-size:22px}.hudscore small{font-size:10px}}
 
+/* TV mode — large, stationary targets with a distinct keyboard focus ring. */
+#songprogress,.boss-hp i,.healthmeter i{width:100%;transform-origin:0 50%;transition:none}
+#songprogress{transform:scaleX(0)}
+.hudscore,.songinfo{font-variant-numeric:tabular-nums}
+.lite-render button{transition:none}
+.lite-render button:active:not(:disabled){transform:none}
+.lite-render .hudscore,.lite-render .songinfo,.lite-render .bottom-tip{pointer-events:none}
+.lite-render .hudscore,.lite-render .boss-info{contain:layout paint}
+.tv-mode :is(button,[tabindex],input,select):focus{outline:3px solid #fff0b5;outline-offset:2px;box-shadow:0 0 0 2px #151320,0 0 0 5px #fff0b5}
+.tv-mode button:not(.primary):focus,.tv-mode #demotrack:focus,.tv-mode .drop:focus{background:#453e3b;border-color:#fff1b7;color:#fff4d8}
+.tv-mode .dialog button:focus{scroll-margin:10px}
+.tv-mode .dialog{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px)}
+.tv-mode .dialog .setting,.tv-mode .theme{scroll-margin:7px}
+.tv-mode .theme:focus:after{background:#f4dfaa;color:#101626}
+.tv-mode .themes{padding:6px;gap:11px}
+.tv-mode .diffs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tv-mode .diffs button:disabled{display:none}
+.tv-mode .mini-guide,.tv-mode .hero>p{display:none}
+#tvGuide{font-size:clamp(16px,1.55vw,28px);font-weight:650;line-height:1.3}
+#tvGuide p{margin:18px 0 0;max-width:23em;line-height:1.45;font-size:.94em;font-weight:450;color:#d9dce6}
+.tv-legend,.tv-sequence,.tv-sequence span{display:flex;align-items:center;gap:10px}
+.tv-sequence{gap:1.35em;margin-bottom:12px}
+#tvGuide kbd,.test-pair kbd,.tv-check button b{display:inline-grid;place-items:center;min-width:2.1em;background:#1a2030;box-shadow:0 .14em 0 #070913;border:2px solid currentColor;font:800 1.15em/1.35 ui-monospace,monospace;padding:1px .33em;border-radius:4px}
+#tvGuide .tv-legend kbd,.tv-check button b{color:#f4d18c;font-size:.94em}
+.ice{color:#9ce5c0}.rose{color:#f49cc9}
+.tv-check{padding:6px;text-align:center}
+.tv-check h2{margin-bottom:9px}
+.tv-check #tvStatus{font-size:clamp(15px,1.18vw,22px);min-height:3.2em;margin-bottom:4px}
+.tv-check button b{margin-right:9px}
+.tv-check button{font-size:1.05em}
+.test-pair{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:1.4em 0;border-bottom:2px solid #eee6d0}
+.test-pair>div{position:relative;padding:.9em .3em 1.1em;border:1px solid currentColor;border-bottom:0;background:#101524}
+.test-pair kbd{font-size:1.8em}
+.test-pair b{display:block;font-size:1.1em;margin:.55em 0 0;color:inherit}
+.test-pair span{position:absolute;top:.35em;right:.55em;font-size:1.25em}
+.test-pair .registered{background:#202839}
+.test-pair .registered:after{content:'';position:absolute;left:8%;width:84%;height:4px;bottom:2px;background:currentColor}
+.test-pair .test-lit{background:#41505e}
+.tv-mode .bottom-tip{font-weight:600;bottom:1.25vh;color:#f5ebd8;font-size:clamp(13px,1.32vw,36px);line-height:1.2}
+#tvCombo{display:block;margin:7px auto 0;color:#e4c487;font:700 clamp(14px,1.45vw,38px) ui-monospace,monospace}
+@media(min-width:771px) and (orientation:landscape){
+ .tv-mode .wrap{width:min(94%,180vh);padding:3vh 2.8vw;max-width:unset;gap:2.2vh}
+ .tv-mode .menu-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4.4vw}
+ .tv-mode .panel{font-size:clamp(14px,1.27vw,36px);padding:1em}
+ .tv-mode .hero{max-width:100%}
+ .tv-mode .hero h1{font-size:min(7.5vw,13.4vh);margin:0 0 .30em}
+ .tv-mode .hero-inventory{margin-top:3vh}
+ .tv-mode .hero-inventory canvas{width:8vh;height:8vh}
+ .tv-mode .hero-inventory b,.tv-mode .footer,.tv-mode .nav-actions button,.tv-mode .footer button,.tv-mode .hero-inventory small,.tv-mode .brand,.tv-mode .filetext strong{font-size:clamp(14px,1.18vw,32px)}
+ .tv-mode .brand{gap:1.1em}
+ .tv-mode .filetext small,.tv-mode .status,.tv-mode .field-title,.tv-mode .theme:after,.tv-mode .diffs small,.tv-mode .meta span,.tv-mode .tiny{font-size:clamp(12px,1.04vw,30px)}
+ .tv-mode .panel h2{font-size:1.38em;margin-bottom:.5em}
+ .tv-mode .panel .music-actions{gap:.65em;margin:.66em 0}
+ .tv-mode .music-actions button,.tv-mode .diffs b{font-size:1em}
+ .tv-mode .music-actions button{padding:.69em .22em;white-space:nowrap}
+ .tv-mode .drop{padding:.62em;min-height:3.2em}
+ .tv-mode .drop-icon{flex-basis:2.3em;width:2.3em;height:2.3em}
+ .tv-mode .tv-actions #demotrack{flex-grow:1.45}
+ .tv-mode .field{margin:.74em 0}
+ .tv-mode .field-title{margin:0 0 .38em}
+ .tv-mode .diffs button{padding:.55em .2em}
+ .tv-mode .diffs b,.tv-mode .diffs small{display:inline;margin:0 .2em}
+ .tv-mode .themes{max-height:14.5vh}
+ .tv-mode .theme{aspect-ratio:auto;height:11.5vh}
+ .tv-mode .row .primary,.tv-mode .row .iconbtn{font-size:1.12em;min-height:2.5em;padding:.35em .6em}
+ .tv-mode .row{gap:1em}
+ .tv-mode .hero p{font-size:1em}
+ .tv-mode .hud{padding:4vh 3.5vw 0}
+ .tv-mode .hudscore,.tv-mode .boss-info,.tv-mode .songinfo{width:21vw;max-width:none;transform:none;text-align:left;background:#101524f2;padding:1.15vh 1vw;border-left:3px solid #e0c58e}
+ .tv-mode .hudscore{left:3.5vw;top:17vh;min-width:0}
+ .tv-mode .songinfo strong,.tv-mode .hudscore small,.tv-mode .boss-info strong,.tv-mode .songinfo small,.tv-mode .boss-info small{font-size:clamp(13px,1.25vw,40px);line-height:1.27;letter-spacing:0}
+ .tv-mode .hudscore strong{font-size:clamp(26px,3vw,96px);margin-bottom:6px}
+ .tv-mode .boss-info{left:auto;right:3.5vw;top:17vh;border-left:1px solid #454d5c;border-right:3px solid #becae9;text-align:right}
+ .tv-mode .hudcontrols button{font-size:clamp(19px,1.88vw,52px);padding:.38em .8em}
+ .tv-mode .boss-hp,.tv-mode .healthmeter{height:.8vh}
+ .tv-mode .boss-hp{margin:1vh 0}
+ .tv-mode .dialog{font-size:clamp(16px,1.38vw,38px);width:min(94%,33em);padding:1.3em;max-height:92vh}
+ .tv-mode .dialog.wide-dialog{width:min(94%,55em)}
+ .tv-mode .dialog .level-label b{font-size:1.1em}
+ .tv-mode .dialog .level-label small,.tv-mode .dialog p,.tv-mode .dialog .setting label{font-size:.96em}
+ .tv-mode .dialog h2{font-size:1.54em}
+ .tv-mode .dialog .level-art{width:3.2em;height:3.2em}
+ .tv-mode .dialog button{min-height:2.45em;padding:.52em .68em}
+ .tv-mode .dialog .level-card{min-height:4.05em;padding:.47em}
+ .tv-mode .dialog .setting small{font-size:.85em}
+ .tv-mode .dialog .setting input[type=checkbox]{width:1.35em;height:1.35em}
+ .tv-mode .dialog .setting input[type=range]{margin:.55em 0 .15em}
+ .tv-mode .dialog .level-picker{gap:.7em}
+}
+@media(min-width:771px) and (max-height:620px){
+ .tv-mode .wrap{width:97%;gap:1.5vh;padding:2vh 2vw}
+ .tv-mode .panel{padding:11px 14px}
+ .tv-mode .field{margin:6px 0}
+ .tv-mode .panel .music-actions{margin:7px 0}
+ .tv-mode .diffs button,.tv-mode .music-actions button{padding:.42em .20em}
+ .tv-mode .hero-inventory{display:none}
+}
+
+.lite-render .canvas{image-rendering:pixelated}
+.lite-render .hudbar{contain:paint}
+.tv-mode .hudscore,.tv-mode .songinfo{font-variant-numeric:tabular-nums}
+.tv-mode .setting label:focus-within{color:#ffe6af}
+.tv-mode .setting input,.tv-mode .setting select{scroll-margin:3vh}
 </style>
 <script>
 /* Original Beatlands art direction: every palette uses a dark ink, two depth tones,
@@ -118,10 +221,15 @@ const CATALOG={hand:HANDS,glove:GLOVES,effect:EFFECTS};
 <section id="menu" class="screen menu" aria-label="Меню">
 <div class="veil"></div><div class="wrap">
 <div class="topnav"><div class="brand"><div class="mark"><span>◆</span></div> BEATLANDS</div><div class="nav-actions"><button id="inventory" aria-label="Инвентарь и магазин">Инвентарь · <span class="shards" id="shardcount">◆ 150</span></button></div></div>
-<div class="menu-grid"><div class="hero"><h1>BEATLANDS<span>SHADOW RHYTHM</span></h1><p>Твоя музыка становится миром. Лови каждый акцент, открывай новые облики и сражайся с хранителями ритма.</p><div class="mini-guide"><span class="keycap">D</span><span class="keycap">F</span><span class="keycap">J</span><span class="keycap">K</span><span class="guide-spacer"></span>или касания по дорожкам</div><div class="hero-inventory"><canvas id="heroskin" width="48" height="48"></canvas><div><b id="hero-set">Пилигрим</b><small>Активный облик</small></div></div></div>
+<div class="menu-grid"><div class="hero"><h1>BEATLANDS<span>SHADOW RHYTHM</span></h1><p>Твоя музыка становится миром. Лови каждый акцент, открывай новые облики и сражайся с хранителями ритма.</p><div class="mini-guide"><span class="keycap">D</span><span class="keycap">F</span><span class="keycap">J</span><span class="keycap">K</span><span class="guide-spacer"></span>или касания по дорожкам</div><div id="tvGuide" hidden>
+ <div class="tv-sequence"><span><kbd class="ice" id="guideL">←</kbd> Левая</span><span><kbd class="rose" id="guideR">→</kbd> Правая</span></div>
+ <div class="tv-legend"><kbd id="guideOK">OK</kbd> Выбор и пауза</div>
+ <p>На белой линии нажми один раз. Длинные плитки удерживаются сами.</p>
+</div>
+<div class="hero-inventory"><canvas id="heroskin" width="48" height="48"></canvas><div><b id="hero-set">Пилигрим</b><small>Активный облик</small></div></div></div>
 <div class="panel">
 <h2>Выбери трек</h2>
-<input id="file" class="file-input" type="file" multiple accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.opus,.aiff,.mp4,.webm">
+<input id="file" tabindex="-1" class="file-input" type="file" multiple accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.opus,.aiff,.mp4,.webm">
 <div id="drop" role="button" tabindex="0" aria-label="Выбрать аудиофайл" class="drop"><div class="drop-icon">♫</div><div class="filetext"><strong id="filetitle">Открыть музыку</strong><small id="filename">MP3, WAV, FLAC, OGG, M4A · перетащи сюда</small></div><div class="drop-plus">+</div></div>
 <div class="music-actions"><button id="mytracks">Поиск трека</button><button id="challenge" aria-pressed="true" title="Ошибки уменьшают запас ритма. В свободном режиме нет поражения.">♥ Испытание</button></div>
 <div class="music-actions tv-actions"><button id="demotrack">♫ Готовые уровни</button><button id="bosslevels">Ритм-боссы</button><button id="tv-toggle" aria-pressed="false">Режим ТВ</button></div>
@@ -135,7 +243,7 @@ const CATALOG={hand:HANDS,glove:GLOVES,effect:EFFECTS};
 <div class="footer"><span>Твои файлы не отправляются на сервер</span><button id="help">Как играть?</button></div>
 </div></section>
 <section class="screen game" id="game" hidden aria-label="Игра">
-<div class="hudbar"><div id="songprogress"></div></div><div class="hud"><div class="songinfo"><strong id="playingtitle"></strong><small id="playingtime">0:00 / 0:00</small></div><div class="hudscore"><strong id="score">0</strong><small id="accuracy">Точность 100%</small><div class="healthmeter" id="healthmeter" hidden role="progressbar" aria-label="Запас ритма" aria-valuemin="0" aria-valuemax="100"><i id="healthfill"></i></div></div><div class="hudcontrols"><button id="fullscreen" title="Полноэкранный режим" aria-label="Полноэкранный режим">⛶</button><button id="pause" aria-label="Пауза" title="Пауза (Esc)">Ⅱ</button></div></div><div class="boss-info" id="bossinfo" hidden><strong id="bossname"></strong><div class="boss-hp"><i id="bosshp"></i></div><small id="bossphase"></small></div><div class="bottom-tip" id="bottomtip">D F J K · Esc — пауза</div>
+<div class="hudbar"><div id="songprogress"></div></div><div class="hud"><div class="songinfo"><strong id="playingtitle"></strong><small id="playingtime">0:00 / 0:00</small></div><div class="hudscore"><strong id="score">0</strong><small id="accuracy">Точность 100%</small><b id="tvCombo" hidden></b><div class="healthmeter" id="healthmeter" hidden role="progressbar" aria-label="Запас ритма" aria-valuemin="0" aria-valuemax="100"><i id="healthfill"></i></div></div><div class="hudcontrols"><button id="fullscreen" title="Полноэкранный режим" aria-label="Полноэкранный режим">⛶</button><button id="pause" aria-label="Пауза" title="Пауза (Esc)">Ⅱ</button></div></div><div class="boss-info" id="bossinfo" hidden><strong id="bossname"></strong><div class="boss-hp"><i id="bosshp"></i></div><small id="bossphase"></small></div><div class="bottom-tip" id="bottomtip">D F J K · Esc — пауза</div>
 </section>
 <div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
 <script>
@@ -155,18 +263,74 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const num=n=>Math.round(n).toLocaleString('ru-RU');
 const store={get(k,d){try{let v=localStorage.getItem('beatlands:'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('beatlands:'+k,JSON.stringify(v))}catch{}}};
-const detectedTV=typeof navigator!=='undefined'&&/Smart-TV|SmartTV|Tizen|Web0S|webOS|HbbTV|NetCast|BRAVIA|AFT|VIDAA/i.test(navigator.userAgent||'');
-const defaults={diff:3,challenge:true,tv:detectedTV,theme:'auto',speed:1.0,offset:0,volume:.85,fx:!(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches),view:'flat',ghost:true,layoutVersion:2,countInSound:true};
+const detectedTV=typeof navigator!=='undefined'&&/Smart[ \-_]?TV|Tizen|Web[0O]S|HbbTV|NetCast|BRAVIA|\bAFT[A-Z0-9]+\b|VIDAA|Android[ \-_]?TV|GoogleTV|Google TV|TV Bro|\bTV;|CrKey|Viera|PhilipsTV|\bMiTV|Hisense|\bOTT\b/i.test(navigator.userAgent||'');
+const defaults={diff:3,challenge:true,tv:detectedTV,lite:false,theme:'auto',speed:1.0,offset:0,volume:.85,fx:!(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches),view:'flat',ghost:true,layoutVersion:2,countInSound:true};
 const saved=store.get('settings',{});const settings={...defaults,...saved};
-settings.diff=[0,1,2,3].includes(settings.diff)?settings.diff:3;settings.tv=!!settings.tv;if(settings.tv&&!([0,3].includes(settings.diff)))settings.diff=3;
+settings.diff=[0,1,2,3].includes(settings.diff)?settings.diff:3;settings.tv=typeof saved.tvManual==='boolean'?saved.tvManual:(detectedTV||!!settings.tv);
+if(/[?&]tv(?:=1)?(?:&|$)/i.test(window.location?.search||''))settings.tv=true;
+settings.tvLite=saved.tvLite!==false;
+settings.normalLite=saved.normalLite===true;
+settings.lite=settings.tv?settings.tvLite:settings.normalLite;if(settings.tv&&!([0,3].includes(settings.diff)))settings.diff=3;
 settings.theme=settings.theme==='auto'||(String(+settings.theme)===String(settings.theme)&&+settings.theme>=0&&+settings.theme<WORLDS.length)?String(settings.theme):'auto';settings.ghost=settings.ghost!==false;
 settings.speed=clamp(Number(settings.speed)||1,.7,1.7);settings.offset=clamp(Number(settings.offset)||0,-500,500);settings.volume=clamp(Number(settings.volume)||0,0,1);settings.fx=settings.fx!==false;settings.challenge=settings.challenge!==false;settings.view=saved.layoutVersion!==2?'flat':settings.view==='road'?'road':'flat';settings.layoutVersion=2;settings.countInSound=settings.countInSound!==false;
-const saveSettings=()=>store.set('settings',settings);
+// Display and input choices remain local to this browser. Never touch song or score keys.
+let reducedThisVisit=false,tvConfirmed=false, menuReturn=null, tvInput='remote', tvChecked=[false,false],tvCheckTimer=[0,0];
+let needResize=true, needPaint=true, lastTv=false, lastLite=false;
+const lowCost=()=>settings.tv||settings.lite;
+function syncTvGuide(){
+ if(lastTv!==settings.tv||lastLite!==settings.lite){lastTv=settings.tv;lastLite=settings.lite;needResize=needPaint=true}
+ $('tvGuide').hidden=!settings.tv;
+ document.querySelector('.mini-guide').hidden=settings.tv;
+ document.body.classList.toggle('lite-render',lowCost());
+ const pad=tvInput==='pad';
+ $('guideL').textContent=pad?'L1':'←';$('guideR').textContent=pad?'R1':'→';$('guideOK').textContent=pad?'A / Start':'OK';
+ if(settings.tv){
+  $('bottomtip').textContent=pad?'L1 и R1   ·   Start — пауза   ·   Автоудержание':'← и →   ·   OK — пауза   ·   Автоудержание';
+  if(modal==='tvcheck'){
+   $('checkLKey').textContent=pad?'L1':'←';$('checkRKey').textContent=pad?'R1':'→';
+   $('checkHint').textContent=pad?'Нажми L1 и R1 по очереди. Для старта нажми A.':'Нажми ← и → по очереди. Для старта нажми OK.';
+   $('checkPlayKey').textContent=pad?'A':'OK';
+  }
+ }
+}
+function selectTvInput(mode){
+ if(!settings.tv||tvInput===mode)return;
+ tvInput=mode;syncTvGuide()
+}
+function tvPauseInfo(){
+ if(!session?.tv)return '';
+ const rate=session.sampleFps?Math.round(session.sampleFps)+' FPS · ':'';
+ return '<p class="tv-pause-help">'+(tvInput==='pad'?'L1 / R1 — удар · Start — пауза':'← / → — удар · OK — пауза')+'<br>Длинные плитки удерживаются сами.</p><p class="tiny">'+rate+cv.width+' × '+cv.height+(settings.lite||session.reduced?' · Лёгкая графика':' · Авто')+'</p>'
+}
+function addLiteSetting(){
+ const el=document.createElement('div');el.className='setting';
+ el.innerHTML='<label>Лёгкая графика <input type="checkbox" id="lite" '+(settings.lite?'checked':'')+'></label><small>Снижает разрешение игры и число частиц. На ТВ включена по умолчанию. Выключи для автоматического выбора качества.</small>';
+ $('dialog').insertBefore(el,$('dialog').querySelector('.dialogrow'));
+ $('lite').onchange=e=>{settings.lite=e.target.checked;
+  if(settings.tv)settings.tvLite=settings.lite;else settings.normalLite=settings.lite;
+  reducedThisVisit=false;if(session){session.reduced=false;session.windowStart=session.slowSpans=0}syncTvGuide();saveSettings()};
+}
+function openTvCheck(){
+ tvChecked=[false,false];
+ openModal('tvcheck','<section class="tv-check"><h2>Проверь управление</h2><p id="checkHint"></p>'+
+ '<div class="test-pair"><div id="checkL" class="ice"><kbd id="checkLKey">←</kbd><b>Левая</b><span>◇</span></div><div id="checkR" class="rose"><kbd id="checkRKey">→</kbd><b>Правая</b><span>◇</span></div></div>'+
+ '<p id="tvStatus" aria-live="polite">Лови центр плитки на белой линии.<br>Для длинной плитки тоже хватит одного нажатия.</p>'+
+ '<button class="primary wide" id="tvPlay"><b id="checkPlayKey">OK</b> Начать трек</button><button class="wide" id="tvCancel">В меню</button></section>');
+ syncTvGuide();$('tvPlay').onclick=()=>{tvConfirmed=true;startGame()};
+ $('tvCancel').onclick=()=>{closeModal();focusControl($('start'))};
+}
+function testTvLane(i){
+ const el=$(i?'checkR':'checkL');if(!el)return;
+ tvChecked[i]=true;el.classList.add('registered','test-lit');el.querySelector('span').textContent='✓';
+ clearTimeout(tvCheckTimer[i]);tvCheckTimer[i]=setTimeout(()=>el.classList.remove('test-lit'),185);
+ if(tvChecked.every(Boolean))$('tvStatus').innerHTML='Обе кнопки работают. Начинай в ритм после отсчёта.<br>Длинные плитки удерживаются сами.';
+}
+const saveSettings=()=>{needPaint=true;store.set('settings',settings)};
 const DIFF=[{name:'Чилл',lanes:2,keys:['D','K'],codes:['KeyD','KeyK']},{name:'Поток',lanes:4,keys:['D','F','J','K'],codes:['KeyD','KeyF','KeyJ','KeyK']},{name:'Эксперт',lanes:4,keys:['D','F','J','K'],codes:['KeyD','KeyF','KeyJ','KeyK']},{name:'Дуэт',lanes:2,keys:['D','K'],codes:['KeyD','KeyK']}];
 const THEMES=WORLDS.map(w=>w.ru);
-let track=null, audioCtx=null, master=null, analyser=null, audioSource=null, sourceGeneration=0, loadGeneration=0, worker=null, workerUrl=null, session=null, page='menu', modal='', pausedRaw=0, startClock=0, startOffset=0, startDelay=0, inputLockUntil=0, rendering=true;
+let track=null, audioCtx=null, master=null, audioSource=null, sourceGeneration=0, loadGeneration=0, worker=null, workerUrl=null, session=null, page='menu', modal='', pausedRaw=0, startClock=0, startOffset=0, startDelay=0, inputLockUntil=0, rendering=true;
 function initAudio(){
- if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Этот браузер не поддерживает Web Audio.');audioCtx=new AC;master=audioCtx.createGain();master.gain.value=settings.volume;analyser=audioCtx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.65;master.connect(analyser);analyser.connect(audioCtx.destination)}
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Этот браузер не поддерживает Web Audio.');audioCtx=new AC;master=audioCtx.createGain();master.gain.value=settings.volume;master.connect(audioCtx.destination)}
  return audioCtx;
 }
 async function wakeAudio(){const ac=initAudio();if(ac.state!=='running')await ac.resume();return ac}
@@ -570,28 +734,79 @@ function tvChart(chart) {
  }
  return result
 }
+const keyAliases={Left:'ArrowLeft',Right:'ArrowRight',Up:'ArrowUp',Down:'ArrowDown',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight',ArrowDown:'ArrowDown',ArrowUp:'ArrowUp',DPAD_LEFT:'ArrowLeft',DPAD_RIGHT:'ArrowRight',DPAD_UP:'ArrowUp',DPAD_DOWN:'ArrowDown',DPAD_CENTER:'Enter',Enter:'Enter',Return:'Enter',Select:'Enter',Accept:'Enter',NumpadEnter:'Enter',OK:'Enter',Ok:'Enter',Esc:'Escape',Escape:'Escape',BrowserBack:'Escape',GoBack:'Escape',Back:'Escape',XF86Back:'Escape',MediaPlayPause:'MediaPlayPause',MediaPause:'MediaPlayPause',MediaPlay:'MediaPlayPause',' ':'Space',Spacebar:'Space',Space:'Space'};
+const keyCodes={13:'Enter',27:'Escape',32:'Space',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown',461:'Escape',10009:'Escape'};
+const tvCodes={4:'Escape',8:'Escape',19:'ArrowUp',20:'ArrowDown',21:'ArrowLeft',22:'ArrowRight',23:'Enter',66:'Enter',85:'MediaPlayPause',179:'MediaPlayPause',415:'MediaPlayPause'};
 function remoteKey(e){
- const legacy={13:'Enter',27:'Escape',32:'Space',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown',461:'Escape',10009:'Escape'};
- return e.code&&e.code!=='Unidentified'?e.code:legacy[e.keyCode]||e.key||''
+ const code=e.code||'',key=e.key||'',num=e.keyCode||e.which;
+ if(code==='KeyD'||code==='KeyK'||code==='KeyF'||code==='KeyJ')return code;
+ if(settings.tv&&e.target?.matches?.('input[type=search],input[type=text],textarea')&&(key==='Backspace'||num===8))return 'Backspace';
+ if(keyAliases[code]||keyAliases[key])return keyAliases[code]||keyAliases[key];
+ if(keyCodes[num])return keyCodes[num];
+ if(settings.tv&&tvCodes[num]&&(!key||key==='Unidentified'||key==='Backspace'||key==='Process'))return tvCodes[num];
+ if(/^[dfjk]$/i.test(key))return 'Key'+key.toUpperCase();
+ return code&&code!=='Unidentified'?code:key
+}
+function focusControl(el){
+ if(!el||el.disabled)return;
+ try{el.focus({preventScroll:true})}catch{el.focus()}
+ if(!settings.tv&&modal)return;
+ try{el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})}catch{el.scrollIntoView?.(false)}
 }
 function remoteFocus(direction){
  const panel=modal?$('dialog'):$('menu'),active=document.activeElement;
- if(!panel?.querySelectorAll)return false;
+ if(!panel||panel.hidden)return false;
  const controls=Array.from(panel.querySelectorAll('button:not([disabled]),[tabindex="0"],input:not([type="file"]),select')).filter(el=>el.getClientRects().length&&el.offsetWidth>0&&el.offsetHeight>0&&!el.disabled);
  if(!controls.length)return false;
- if(!controls.includes(active)){controls[0].focus();return true}
+ if(!controls.includes(active)){focusControl(!modal&&settings.tv?$('demotrack'):controls[0]);return true}
+ const horiz=direction==='ArrowRight'||direction==='ArrowLeft',sign=direction==='ArrowUp'||direction==='ArrowLeft'?-1:1;
+ if(modal==='settings'&&!horiz){
+  const i=controls.indexOf(active);
+  if(active.id==='sclose'||active.id==='resetsettings'){if(sign<0)focusControl($('lite'));return true}
+  if(active.id==='lite'&&sign>0){focusControl($('sclose'));return true}
+  if(controls[i+sign])focusControl(controls[i+sign]);return true;
+ }
+ if(settings.tv&&active.closest('#themes')){
+  const items=Array.from($('themes').children),i=items.indexOf(active),step=horiz?1:4,idx=i+sign*step;
+  if(idx>=0&&idx<items.length&&(!horiz||Math.floor(idx/4)===Math.floor(i/4))){focusControl(items[idx]);return true}
+  if(!horiz){focusControl(sign===1?($('start').disabled?$('settings'):$('start')):$('diffs').querySelector('.selected'));return true}
+ }
+ if(settings.tv&&!modal){
+  if(active.closest('#diffs')&&direction==='ArrowDown'||(active===$('start')||active===$('settings'))&&direction==='ArrowUp'){
+    focusControl($('themes').querySelector('.selected')||$('themes').children[0]);return true
+  }
+  if(active===$('inventory')&&direction==='ArrowDown'){focusControl($('demotrack'));return true}
+  if(active===$('drop')&&direction==='ArrowUp'){focusControl($('inventory'));return true}
+ }
  const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
  let best=null,score=Infinity;
- for(let el of controls){if(el===active)continue;let r=el.getBoundingClientRect(),dx=r.left+r.width/2-ax,dy=r.top+r.height/2-ay,main=direction==='ArrowLeft'?-dx:direction==='ArrowRight'?dx:direction==='ArrowUp'?-dy:dy,side=direction==='ArrowLeft'||direction==='ArrowRight'?Math.abs(dy):Math.abs(dx);
-  if(main<5)continue;let cost=main+side*2.7+side*side/(main+1)*.25;if(cost<score){score=cost;best=el}
+ for(let el of controls){
+  if(el===active)continue;
+  if(settings.tv&&!active.closest('#themes')&&el.closest('#themes')&&el!==$('themes').children[0])continue;
+  let r=el.getBoundingClientRect(),dx=r.left+r.width/2-ax,dy=r.top+r.height/2-ay,main=sign*(horiz?dx:dy),side=Math.abs(horiz?dy:dx);
+  if(main<5)continue;
+  // Prefer visibly aligned rows and columns over diagonals, even across a wide button.
+  let overlap=horiz?Math.min(r.bottom,a.bottom)-Math.max(r.top,a.top):Math.min(r.right,a.right)-Math.max(r.left,a.left);
+  let cost=main+side*(overlap>0?.24:2.4)+(overlap>0?0:Math.min(450,side*side/(main+1)*.25));
+  if(cost<score){score=cost;best=el}
  }
- if(best){best.focus();best.scrollIntoView?.({block:'nearest',inline:'nearest'});return true}
+ if(best){focusControl(best);return true}
  return false
 }
 function remoteHit(lane,eventTime){
  if(page!=='playing'||!session)return;
- hitLane(lane,eventTime);let hold=session.activeHolds[lane];if(hold&&hold.state===5){hold.autoHold=true;hold.resumePending=false}
+ hitLane(lane,eventTime);const hold=session.activeHolds[lane];
+ if(hold&&hold.state===5){hold.autoHold=true;hold.resumePending=false}
 }
+function tvConfirm(el=document.activeElement){
+ if(!el||el===document.body||modal&&!$('dialog').contains(el)){
+   if(modal)el=$('dialog').querySelector('button:not([disabled])');
+   else if(page==='menu')el=track?$('start'):$('demotrack')
+ }
+ if(el?.matches?.('button,[role="button"],input[type=checkbox]')&&!el.disabled){el.click();return true}
+ return false
+}
+
 const BUILTIN_LEVELS=[
  {id:'frost',title:'FROST SIGNAL',style:'Cloud-trap · 44 сек',color:'#b8e4ff',icon:'❄'},
  {id:'afterglow',title:'AFTERGLOW',style:'Мелодичный glitch-trap · 40 сек',color:'#f5b7f4',icon:'✦'},
@@ -624,24 +839,52 @@ async function loadBuiltIn(level,boss=null){
  }catch(e){if(gen===loadGeneration){track=null;updateMeta();$('analysisprogress').hidden=true;$('start').disabled=true;setStatus(e?.message||'Уровень недоступен.',true)}}
  finally{demoLoading=false;btn.disabled=false;btn.textContent='♫ Готовые уровни'}
 }
-let padPrev=new Set(),padSession=null;
+let padPrev=new Set(),padSession=null,padUnavailable=false;
+const padMap2={left:0,right:1,b4:0,b5:1,b2:0,b1:1};
+const padMap4={b6:0,b4:1,b5:2,b7:3,b2:0,b0:1,b3:2,b1:3};
+const padDirs={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown'};
+window.addEventListener('gamepadconnected',()=>{padUnavailable=false});
 function pollGamepad(){
- let gp=null;try{gp=Array.from(navigator.getGamepads?.()||[]).find(p=>p&&p.connected)}catch{}
+ if(padUnavailable)return;
+ let gp=null;
+ try{
+  const pads=navigator.getGamepads?.();
+  if(pads)for(let i=0;i<pads.length;i++){if(pads[i]?.connected){gp=pads[i];break}}
+ }catch{padUnavailable=true;return}
+ if(!gp&&tvInput==='pad')selectTvInput('remote');
+ if(!gp&&!padPrev.size){
+  if(page!=='playing')padSession=null;
+  return
+ }
  const current=new Set(),btn=i=>!!gp?.buttons?.[i]?.pressed,axis=i=>gp?.axes?.[i]||0;
  if(gp){if(btn(14)||axis(0)<-.55)current.add('left');if(btn(15)||axis(0)>.55)current.add('right');if(btn(12)||axis(1)<-.55)current.add('up');if(btn(13)||axis(1)>.55)current.add('down');for(let i of [0,1,2,3,4,5,6,7,9])if(btn(i))current.add('b'+i)}
+ const pressed=k=>current.has(k)&&!padPrev.has(k);
+ if(gp&&settings.tv)for(const k of current)if(pressed(k)){selectTvInput('pad');break}
  if(page==='playing'&&session){
-  if(padSession!==session){padPrev=new Set();padSession=session}
-  const map=session.lanes===2?{left:0,right:1,b4:0,b5:1,b2:0,b1:1}:{b6:0,b4:1,b5:2,b7:3,b2:0,b0:1,b3:2,b1:3};
-  for(let [key,lane] of Object.entries(map)){
-   if(current.has(key)&&!padPrev.has(key))pressLane(lane,'g:'+key);
-   if(!current.has(key)&&padPrev.has(key))releaseLane(lane,'g:'+key)
+  if(padSession!==session)padSession=session;
+  const map=session.lanes===2?padMap2:padMap4;
+  for(let key in map){
+   if(pressed(key)){if(session.tv)remoteHit(map[key]);else pressLane(map[key],'g:'+key)}
+   if(!current.has(key)&&padPrev.has(key))releaseLane(map[key],'g:'+key)
   }
-  if(current.has('b9')&&!padPrev.has('b9'))pauseGame()
+  if(pressed('b9'))pauseGame()
  }else{
   padSession=null;
-  for(let [k,d] of [['left','ArrowLeft'],['right','ArrowRight'],['up','ArrowUp'],['down','ArrowDown']])if(current.has(k)&&!padPrev.has(k))remoteFocus(d);
-  if(current.has('b0')&&!padPrev.has('b0')){let el=document.activeElement;if(el?.click&&el!==document.body)el.click();else if(page==='menu'&&track&&!modal)startGame()}
-  if(current.has('b9')&&!padPrev.has('b9')&&page==='paused'&&modal==='pause')resumeGame();
+  if(modal==='tvcheck'){
+   if(pressed('left')||pressed('b4'))testTvLane(0);
+   if(pressed('right')||pressed('b5'))testTvLane(1);
+   if(pressed('down'))focusControl($('tvCancel'));if(pressed('up'))focusControl($('tvPlay'))
+  }else{
+   for(let k in padDirs)if(pressed(k)){
+    const el=document.activeElement,sign=k==='right'?1:k==='left'?-1:0;
+    if(sign&&el.matches('input[type=range]')){sign>0?el.stepUp():el.stepDown();el.dispatchEvent(new Event('input'))}
+    else if(sign&&el.matches('select')){el.selectedIndex=clamp(el.selectedIndex+sign,0,el.options.length-1);el.dispatchEvent(new Event('change'))}
+    else remoteFocus(padDirs[k])
+   }
+  }
+  if(pressed('b0'))tvConfirm();
+  if(pressed('b1')&&modal){if(modal==='result')gotoMenu();else if(modal==='pause')resumeGame();else if(page==='paused')showPause();else closeModal()}
+  if(pressed('b9')&&page==='paused'&&modal==='pause')resumeGame();
  }
  padPrev=current
 }
@@ -656,13 +899,14 @@ function updateMeta(){
 }
 function syncSettings(){
  if(settings.tv&&!([0,3].includes(settings.diff)))settings.diff=3;
- document.body?.classList.toggle('tv-mode',settings.tv);$('tv-toggle').textContent=settings.tv?'ТВ · вкл.':'Режим ТВ';$('tv-toggle').setAttribute?.('aria-pressed',String(settings.tv));$('tv-toggle').classList.toggle('selected',settings.tv);
+ document.body?.classList.toggle('tv-mode',settings.tv);
+ syncTvGuide();$('tv-toggle').textContent=settings.tv?'ТВ · вкл.':'Режим ТВ';$('tv-toggle').setAttribute?.('aria-pressed',String(settings.tv));$('tv-toggle').classList.toggle('selected',settings.tv);
 
  for(let b of $('diffs').children){let on=Number(b.dataset.diff)===settings.diff;b.disabled=settings.tv&&![0,3].includes(Number(b.dataset.diff));b.classList.toggle('selected',on);b.setAttribute?.('aria-pressed',String(on))}
  for(let b of $('themes').children){let on=b.dataset.theme===settings.theme;b.classList.toggle('selected',on);b.setAttribute?.('aria-pressed',String(on))}
  $('challenge').textContent=settings.challenge?'♥ Испытание':'∞ Свободно';$('challenge').setAttribute?.('aria-pressed',String(settings.challenge));$('challenge').classList.toggle('selected',settings.challenge);$('diffhint').textContent=DIFF[settings.diff].lanes+' дорожки';$('themehint').textContent=settings.theme==='auto'?'Случайный маршрут':THEMES[+settings.theme];updateMeta();saveSettings();
 }
-$('drop').onclick=()=>$('file').click();$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('drop').onclick=()=>$('file').click();$('drop').onkeydown=e=>{if(!e.defaultPrevented&&!e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('file').click()}};
 $('file').onchange=e=>{let files=Array.from(e.target.files||[]);e.target.value='';if(files.length)importMusic(files)};
 for(let e of ['dragenter','dragover'])$('drop').addEventListener(e,x=>{x.preventDefault();$('drop').classList.add('drag')});
 for(let e of ['dragleave','drop'])$('drop').addEventListener(e,x=>{x.preventDefault();$('drop').classList.remove('drag')});
@@ -675,17 +919,58 @@ const GRADE_COLORS=['#e8d49f','#a6ecdf','#c3bdf8','#f39da5'];
 let held=new Set(),pointers=new Map(),lastHud=0;
 function rawTime(){return audioCtx?startOffset+audioCtx.currentTime-startClock:0}
 function audibleLatency(){if(!audioCtx)return 0;let v=(audioCtx.baseLatency||0)+(audioCtx.outputLatency||0);return clamp(v,0,.18)}
+// Some TV browsers advance currentTime one large audio packet at a time. Interpolate
+// between packets, keeping phase locked to actual output, not the number of frames.
+// The very same clock drives visuals, hit judgement and automatic hold releases.
+let songSync=null;
 function songTime(){
- if(page==='paused')return pausedRaw-audibleLatency()-settings.offset/1000;
- let clock=audioCtx?.currentTime||0;
- if(audioCtx?.getOutputTimestamp){try{let stamp=audioCtx.getOutputTimestamp(),age=(performance.now()-stamp.performanceTime)/1000;if(stamp.contextTime>0&&stamp.performanceTime>0&&age>=-.025&&age<.35){let out=stamp.contextTime+Math.max(0,age);if(out<=clock+.03&&out>=clock-.55)return startOffset+out-startClock-settings.offset/1000}}catch{}}
- return rawTime()-audibleLatency()-settings.offset/1000
+ if(page==='paused')return session?.tv&&session.pauseTime!=null?session.pauseTime:pausedRaw-audibleLatency()-settings.offset/1000;
+ const ac=audioCtx,raw=ac?.currentTime||0,now=performance.now()/1000;
+ let output=NaN;
+ if(ac?.getOutputTimestamp){
+  try{
+   const st=ac.getOutputTimestamp(),age=now-st.performanceTime/1000;
+   if(st.contextTime>0&&st.performanceTime>0&&age>=-.025&&age<.35){
+    const est=st.contextTime+Math.max(0,age);
+    if(est<=raw+.03&&est>=raw-.55)output=est
+   }
+  }catch{}
+ }
+ const latency=audibleLatency(),hardware=Number.isFinite(output);
+ if(!lowCost())return startOffset+(hardware?output:raw-latency)-startClock-settings.offset/1000;
+ let sync=songSync;
+ if(!sync||now-sync.at>.75||now<sync.at||ac?.state==='suspended'){
+  const value=hardware?output:raw-latency;
+  sync=songSync={at:now,advanced:now,value,raw,lastOut:hardware?now:-100,delay:raw-value,seenOut:hardware};
+ }else{
+  const dt=now-sync.at;
+  if(raw!==sync.raw){sync.raw=raw;sync.advanced=now}
+  if(hardware){
+   sync.delay=sync.seenOut?lerp(sync.delay,raw-output,1-Math.exp(-dt*5)):raw-output;
+   sync.lastOut=now;sync.seenOut=true
+  }
+  const estimate=hardware?output:raw-(now-sync.lastOut<1.5?sync.delay:latency);
+  const projected=sync.value+dt,drift=estimate-projected;
+  // Never run away on a suspended/stalled device or move an approaching note backwards.
+  let value=projected+clamp(drift*(1-Math.exp(-dt*4)), -dt*.07, dt*.07);
+  if(drift>.145)value=estimate;
+  if(now-sync.advanced>.115||drift<-.145)value=Math.min(value,estimate+.035);
+  sync.value=Math.max(sync.value,value);
+  sync.at=now
+ }
+ const value=startOffset+sync.value-startClock-settings.offset/1000;
+ if(session?.tv&&session.resumeFloor!=null){
+  if(value<session.resumeFloor)return session.resumeFloor;
+  session.resumeFloor=null
+ }
+ return value
 }
+
 let countInSources=[];
 function stopSource(){sourceGeneration++;for(let n of countInSources){try{n.stop()}catch{}try{n.disconnect()}catch{}}countInSources=[];if(audioSource){try{audioSource.stop()}catch{}try{audioSource.disconnect()}catch{}audioSource=null}}
 function playAt(pos,delay){
  stopSource();const ac=audioCtx,gen=sourceGeneration;
- startOffset=pos;startDelay=delay;startClock=ac.currentTime+delay;
+ songSync=null;startOffset=pos;startDelay=delay;startClock=ac.currentTime+delay;
  if(pos>=track.buffer.duration)return;
  const src=ac.createBufferSource(),entry=ac.createGain();src.buffer=track.buffer;src.connect(entry);entry.connect(master);entry.gain.setValueAtTime(0,startClock);entry.gain.linearRampToValueAtTime(1,startClock+.035);src.onended=()=>{try{entry.disconnect()}catch{}if(gen===sourceGeneration){try{src.disconnect()}catch{}if(audioSource===src)audioSource=null}};audioSource=src;src.start(startClock,Math.max(0,pos));
  if(pos===0&&session?.countIn&&settings.countInSound){
@@ -696,25 +981,54 @@ function playAt(pos,delay){
 }
 function makeSession(){
  const diff=settings.diff,lanes=DIFF[diff].lanes,chart=(settings.tv?tvChart(track.charts[diff]):track.charts[diff]).map(n=>({...n,state:0}));
- return {diff,lanes,chart,tv:settings.tv,challenge:settings.challenge,hp:100,failed:false,finalTime:0,endStarted:0,activeHolds:Array(lanes).fill(null),inputs:Array.from({length:lanes},()=>new Set()),laneFeedback:Array(lanes).fill(null),danceHit:Array(lanes).fill(-100),danceMiss:Array(lanes).fill(-100),holdCompleted:0,holdFailed:0,errors:[],queues:Array.from({length:lanes},(_,i)=>chart.filter(n=>n.lane===i)),queuePos:Array(lanes).fill(0),missIndex:0,drawIndex:0,score:0,combo:0,maxCombo:0,counts:[0,0,0,0],extras:0,resolved:0,hitWeight:0,laneFX:Array(lanes).fill(0),laneMiss:Array(lanes).fill(0),judgment:'',judgeColor:'#fff',judgeAt:-100,particles:[],rings:[],lastScene:-1,chapterAt:-100,energy:0,beatFlash:0,beatIndex:0,startedAt:performance.now(),ended:false};
+ return {diff,lanes,chart,tv:settings.tv,reduced:settings.tv&&reducedThisVisit,challenge:settings.challenge,hp:100,failed:false,finalTime:0,endStarted:0,activeHolds:Array(lanes).fill(null),inputs:Array.from({length:lanes},()=>new Set()),laneFeedback:Array(lanes).fill(null),danceHit:Array(lanes).fill(-100),danceMiss:Array(lanes).fill(-100),holdCompleted:0,holdFailed:0,errors:[],queues:Array.from({length:lanes},(_,i)=>chart.filter(n=>n.lane===i)),queuePos:Array(lanes).fill(0),missIndex:0,drawIndex:0,score:0,combo:0,maxCombo:0,counts:[0,0,0,0],extras:0,resolved:0,hitWeight:0,laneFX:Array(lanes).fill(0),laneMiss:Array(lanes).fill(0),judgment:'',judgeColor:'#fff',judgeAt:-100,particles:[],rings:[],lastScene:-1,chapterAt:-100,energy:0,beatFlash:0,beatIndex:0,startedAt:performance.now(),ended:false};
 }
 async function startGame(){
  if(!track||!track.charts[settings.diff].length||page==='starting')return;
+ if(settings.tv&&!tvConfirmed&&page==='menu'){
+   openTvCheck();return
+ }
  page='starting';$('start').disabled=true;
- try{await wakeAudio();if(!track)throw Error('Выбери трек.');closeModal();session=makeSession();clearInputs();$('menu').hidden=true;$('game').hidden=false;page='playing';document.activeElement?.blur?.();$('playingtitle').textContent=track.name;$('bottomtip').textContent=session.tv?'← / → — пульт · OK — пауза · длинные плитки: одно нажатие':(session.lanes===2?'D · K':'D · F · J · K')+' · Длинная плитка — держи до конца · Esc — пауза';lastHud=0;
+ try{await wakeAudio();if(!track)throw Error('Выбери трек.');closeModal();session=makeSession();clearInputs();$('menu').hidden=true;$('game').hidden=false;page='playing';document.activeElement?.blur?.();$('playingtitle').textContent=track.name;$('bottomtip').textContent=session.tv?'← / → — пульт · OK — пауза · длинные плитки: одно нажатие':(session.lanes===2?'D · K':'D · F · J · K')+' · Длинная плитка — держи до конца · Esc — пауза';syncTvGuide();lastHud=0;
   const period=clamp(track.analysis.period||.5,.32,1),first=(track.analysis.grid||[])[0]?.[0]||0,phase=((first%period)+period)%period;session.countIn={period,phase};playAt(0,Math.max(period*4+.24,2.1/settings.speed+.25));inputLockUntil=performance.now()+150;updateHUD(true)
  }catch(e){page='menu';$('menu').hidden=false;$('game').hidden=true;$('start').disabled=!track;setStatus(e.message||'Не удалось запустить звук.',true)}
 }
 function gotoMenu(){
- stopSource();clearInputs();session=null;page='menu';closeModal();$('game').hidden=true;$('menu').hidden=false;$('start').disabled=!track;syncSettings();if(settings.tv)(track?$('start'):$('demotrack')).focus()
+ stopSource();clearInputs();session=null;page='menu';closeModal();$('game').hidden=true;$('menu').hidden=false;$('start').disabled=!track;syncSettings();if(settings.tv)focusControl(track?$('start'):$('demotrack'))
 }
 function accuracy(){if(!session)return 100;let denom=session.resolved+session.extras*.2;return denom?session.hitWeight/denom*100:100}
-function updateHUD(force=false){
- if(!session||!track)return;const now=performance.now();if(!force&&now-lastHud<80)return;lastHud=now;
- const t=clamp(page==='result'?session.finalTime:page==='paused'?pausedRaw:songTime(),0,track.buffer.duration);
- $('healthmeter').hidden=!session.challenge;$('healthmeter').setAttribute?.('aria-valuenow',String(Math.round(session.hp)));$('healthfill').style.width=session.hp+'%';$('healthfill').style.background=session.hp<30?'#ff7b99':session.hp<60?'#ffcf52':'#a0f4ba';$('score').textContent=num(session.score);$('accuracy').textContent='Точность '+accuracy().toFixed(1)+'%';
- $('playingtime').textContent=fmt(t)+' / '+fmt(track.buffer.duration)+(session.diff===3&&settings.theme==='auto'&&session.sceneCuts?' · '+(session.sceneCuts.filter(c=>c<=t).length||1)+'/'+session.sceneCuts.length:'');$('songprogress').style.width=t/track.buffer.duration*100+'%';
+const formatScore=new Intl.NumberFormat('ru-RU');
+function setHudText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value}
+function updateHUD(force=false,liveTime){
+ if(!session||!track)return;
+ const now=performance.now(),s=session;
+ if(!force&&now-lastHud<(lowCost()?100:70))return;lastHud=now;
+ const t=clamp(page==='result'?s.finalTime:page==='paused'?pausedRaw:liveTime??songTime(),0,track.buffer.duration);
+ const cache=s.hud||(s.hud={});
+ if(cache.hp!==s.hp||cache.challenge!==s.challenge){
+  cache.hp=s.hp;cache.challenge=s.challenge;
+  $('healthmeter').hidden=!s.challenge;$('healthmeter').setAttribute('aria-valuenow',String(Math.round(s.hp)));
+  $('healthfill').style.transform='scaleX('+s.hp/100+')';
+  $('healthfill').style.background=s.hp<30?'#ff7b99':s.hp<60?'#ffcf52':'#a0f4ba'
+ }
+ if(cache.score!==s.score){cache.score=s.score;setHudText('score',formatScore.format(s.score))}
+ if(cache.resolved!==s.resolved||cache.extras!==s.extras){
+  cache.resolved=s.resolved;cache.extras=s.extras;
+  setHudText('accuracy','Точность '+accuracy().toFixed(1)+'%')
+ }
+ if(cache.combo!==s.combo||cache.tv!==s.tv){
+  cache.combo=s.combo;cache.tv=s.tv;
+  $('tvCombo').hidden=!(s.tv&&s.combo>=2);if(s.tv)setHudText('tvCombo','×'+s.combo+' КОМБО')
+ }
+ const sec=Math.floor(t);
+ if(cache.sec!==sec||cache.scene!==s.lastScene||cache.cuts!==s.sceneCuts){
+  cache.sec=sec;cache.scene=s.lastScene;cache.cuts=s.sceneCuts;
+  setHudText('playingtime',fmt(t)+' / '+fmt(track.buffer.duration)+(s.diff===3&&settings.theme==='auto'&&s.sceneCuts?' · '+(s.sceneCuts.filter(c=>c<=t).length||1)+'/'+s.sceneCuts.length:''))
+ }
+ const progress=(t/track.buffer.duration).toFixed(5);
+ if(cache.progress!==progress){cache.progress=progress;$('songprogress').style.transform='scaleX('+progress+')'}
 }
+
 function judgeFeedback(lane,msg,color,t,kind='tap'){
  const s=session;if(!s)return;
  s.judgment=msg;s.judgeColor=color;s.judgeAt=t;
@@ -723,7 +1037,7 @@ function judgeFeedback(lane,msg,color,t,kind='tap'){
 function burstHit(lane,t,strong=false,finish=false){
  const s=session;if(!s||!settings.fx)return;const g=geometry(),x=laneCenter(g,lane,1),y=g.hit,col=LANES[s.lanes===2?(lane===0?0:3):lane];
  s.rings.push({x,y,col,t:0,finish});
- let count=finish?22:strong?15:9;
+ let count=lowCost()?(finish?7:strong?5:3):finish?22:strong?15:9;
  for(let i=0;i<count;i++){
   const a=-Math.PI*.95+Math.random()*Math.PI*.9,v=(finish?80:50)+Math.random()*(finish?170:105);
   s.particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-25,life:.27+Math.random()*.32,max:.62,size:2+Math.random()*(finish?4:3),col})
@@ -803,11 +1117,16 @@ function clearInputs(pause=false){
 }
 function pauseGame(){
  if(page!=='playing'||!session)return;
+ if(session.tv)session.pauseTime=songTime();
  pausedRaw=startOffset>0?Math.max(startOffset,rawTime()):rawTime();page='paused';stopSource();clearInputs(true);updateHUD(true);showPause()
 }
 async function resumeGame(){
  if(page!=='paused')return;try{
-  await wakeAudio();closeModal();let p=pausedRaw;if(p<0)playAt(0,Math.max(.15,-p));else playAt(Math.min(p,track.buffer.duration),1.25);
+  await wakeAudio();closeModal();let p=pausedRaw;
+  if(session.tv){
+   session.windowStart=0;
+   session.resumeFloor=p>0?session.pauseTime:null;
+  }if(p<0)playAt(0,Math.max(.15,-p));else playAt(Math.min(p,track.buffer.duration),session.tv?.78:1.25);
   for(let n of session.activeHolds){if(n){n.resumePending=true;n.resumeUntil=p-audibleLatency()-settings.offset/1000+.25}}
   page='playing';inputLockUntil=performance.now()+150;held.clear()
  }catch{showPause('Не удалось возобновить звук. Попробуй ещё раз.')}
@@ -825,11 +1144,18 @@ function finishGame(failed=false,at=track.buffer.duration){
  if(!settings.fx){s.resultOpened=true;showResult()}
 }
 function openModal(type,html){
- modal=type;$('dialog').innerHTML=html;$('overlay').hidden=false;const el=$('dialog').querySelector('button');if(el)el.focus({preventScroll:true})
+ if(!modal&&page==='menu')menuReturn=document.activeElement;
+ modal=type;$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').scrollTop=0;const el=$('dialog').querySelector('button:not([disabled]),input:not([type=file]),select');if(el)focusControl(el)
 }
-function closeModal(){modal='';$('overlay').hidden=true;$('dialog').innerHTML=''}
+function closeModal(){
+ const wasOpen=!!modal;modal='';$('overlay').hidden=true;$('dialog').innerHTML='';
+ if(settings.tv&&wasOpen&&page==='menu'){
+   focusControl(menuReturn?.isConnected&&!menuReturn.disabled&&$('menu').contains(menuReturn)?menuReturn:$('demotrack'))
+ }
+ menuReturn=null;
+}
 function showPause(msg=''){
- openModal('pause','<h2>Пауза</h2><p class="pause-caption">'+escapeText(track?.name||'')+' · '+fmt(pausedRaw)+'</p>'+(msg?'<p>'+escapeText(msg)+'</p>':'')+'<button class="primary wide" id="resume">Продолжить ▶</button><div class="dialogrow"><button id="restart">Сначала</button><button id="psettings">Настройки</button></div><button id="backmenu" class="wide">В меню</button>');
+ openModal('pause','<h2>Пауза</h2>'+tvPauseInfo()+'<p class="pause-caption">'+escapeText(track?.name||'')+' · '+fmt(pausedRaw)+'</p>'+(msg?'<p>'+escapeText(msg)+'</p>':'')+'<button class="primary wide" id="resume">Продолжить ▶</button><div class="dialogrow"><button id="restart">Сначала</button><button id="psettings">Настройки</button></div><button id="backmenu" class="wide">В меню</button>');
  $('resume').onclick=resumeGame;$('restart').onclick=startGame;$('psettings').onclick=()=>openSettings('pause');$('backmenu').onclick=gotoMenu
 }
 function escapeText(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -848,32 +1174,59 @@ function openSettings(from='menu'){
  $('offset').oninput=e=>{settings.offset=+e.target.value;$('offval').textContent=(settings.offset>0?'+':'')+settings.offset+' мс';saveSettings()};
  $('view').onchange=e=>{settings.view=e.target.value;saveSettings()};
  $('fx').onchange=e=>{settings.fx=e.target.checked;saveSettings()};
- $('resetsettings').onclick=()=>{Object.assign(settings,{speed:defaults.speed,offset:defaults.offset,volume:defaults.volume,fx:defaults.fx,view:defaults.view,ghost:defaults.ghost,countInSound:defaults.countInSound});if(master)master.gain.value=settings.volume;saveSettings();openSettings(from)};
+ $('resetsettings').onclick=()=>{Object.assign(settings,{speed:defaults.speed,offset:defaults.offset,volume:defaults.volume,fx:defaults.fx,view:defaults.view,ghost:defaults.ghost,countInSound:defaults.countInSound,lite:settings.tv});
+ if(settings.tv)settings.tvLite=true;else settings.normalLite=false;
+ reducedThisVisit=false;if(session){session.reduced=false;session.windowStart=session.slowSpans=0}
+ syncTvGuide();if(master)master.gain.value=settings.volume;saveSettings();openSettings(from)};
  $('sclose').onclick=()=>{if(from==='pause')showPause();else closeModal()};
 }
 function showHelp(){openModal('help','<h2>Поймай свой ритм</h2><p>Выбери песню с устройства. Игра сама найдёт ударные и другие выраженные атаки звуков, подберёт темп и построит карту.</p><p><strong>ПК:</strong> D и K (или стрелки ← →) в режимах «Дуэт» и «Чилл». D, F, J, K в четырёхдорожечных режимах. Пробел или Esc — пауза.</p><p><strong>Телефон:</strong> касайся нужной дорожки или персонажа внизу. Если совпали две плитки, нажми обе одновременно.</p><p>Нажимай, когда белая риска в центре плитки совпадёт с неподвижной белой линией. Перед стартом прозвучат четыре тихих удара в темпе трека; можно выключить их в настройках. Длинную плитку нужно зажать на линии и держать, пока её хвост не дойдёт до этой же линии. Отпускай после вспышки «Выдержано». На ТВ пульт: стрелки ← и →, одно нажатие на длинной плитке удерживает её автоматически, OK — пауза. Для ТВ можно выбрать встроенное демо; контроллер использует крестовину или L1/R1. Не бойся пропусков: в свободном режиме песня не прервётся. В режиме «Испытание» ошибки расходуют запас ритма, попадания восстанавливают его. В настройках можно изменить скорость, синхронизацию и вид дорожек.</p><button id="helpclose" class="primary wide">Понятно</button>');$('helpclose').onclick=closeModal}
 $('start').onclick=startGame;$('settings').onclick=()=>openSettings();$('help').onclick=showHelp;$('pause').onclick=pauseGame;
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen()}catch{}};
 document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented)return;
  const code=remoteKey(e),direction=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(code);
- if(code==='Escape'){
+ const textField=e.target.matches?.('input,select,textarea'),numeric=e.target.matches?.('input[type=range],input[type=checkbox],select');
+ if(settings.tv&&(direction||code==='Enter'||code==='Escape'))selectTvInput('remote');
+ if(settings.tv&&e.repeat&&['Escape','Enter','Space','MediaPlayPause'].includes(code)){e.preventDefault();return}
+ if(code==='Escape'||(settings.tv&&code==='MediaPlayPause')){
   if(modal&&!['pause','result'].includes(modal)){if(page==='paused')showPause();else closeModal();e.preventDefault();return}
-  if(page==='playing'){e.preventDefault();pauseGame();return}if(page==='paused'&&modal==='pause'){e.preventDefault();resumeGame();return}
+  if(page==='playing'){e.preventDefault();pauseGame();return}
+  if(page==='paused'&&modal==='pause'){e.preventDefault();resumeGame();return}
+  if(settings.tv&&page==='result'&&modal==='result'){e.preventDefault();gotoMenu();return}
  }
  if(page==='playing'){
-  if(code==='Space'||(session.tv&&code==='Enter')){if(!e.repeat){e.preventDefault();pauseGame()}return}
-  if(session.tv&&['ArrowLeft','ArrowRight'].includes(code)){e.preventDefault();if(!e.repeat)remoteHit(code==='ArrowLeft'?0:1,e.timeStamp);return}
+  if(code==='Space'||(session.tv&&code==='Enter')){e.preventDefault();if(!e.repeat)pauseGame();return}
+  if(session.tv&&direction){
+   e.preventDefault();
+   if(!e.repeat&&(code==='ArrowLeft'||code==='ArrowRight'))remoteHit(code==='ArrowLeft'?0:1,e.timeStamp);
+   return
+  }
   let l=DIFF[session.diff].codes.indexOf(code);
   if(l<0&&session.lanes===2)l=['ArrowLeft','ArrowRight'].indexOf(code);
-  if(l>=0){e.preventDefault();if(!e.repeat&&!held.has(code)){held.add(code);pressLane(l,'k:'+code,e.timeStamp)}}return
+  if(l>=0){e.preventDefault();if(!e.repeat&&!held.has(code)){held.add(code);if(session.tv)remoteHit(l,e.timeStamp);else pressLane(l,'k:'+code,e.timeStamp)}}return
  }
- const textField=e.target.matches?.('input,select,textarea'),numeric=e.target.matches?.('input[type=range],input[type=checkbox],select');
- if(direction&&(!textField||(numeric&&['ArrowUp','ArrowDown'].includes(code)))){e.preventDefault();remoteFocus(code);return}
- if(e.repeat||textField)return;
- if(code==='Enter'&&settings.tv&&e.target.matches?.('button,[role="button"]')){e.preventDefault();e.target.click();return}
- if(e.target.matches?.('button,[role="button"]'))return;
+ if(settings.tv&&modal==='tvcheck'&&(code==='ArrowLeft'||code==='ArrowRight'||code==='KeyD'||code==='KeyK')){
+  e.preventDefault();if(!e.repeat)testTvLane(code==='ArrowLeft'||code==='KeyD'?0:1);return
+ }
+ if(settings.tv&&numeric&&modal==='settings'){
+   const el=e.target;
+   if((code==='ArrowLeft'||code==='ArrowRight')&&el.matches('select,input[type=range]')){
+     e.preventDefault();const step=code==='ArrowRight'?1:-1;
+     if(el.matches('select')){el.selectedIndex=clamp(el.selectedIndex+step,0,el.options.length-1);el.dispatchEvent(new Event('change'))}
+     else{if(step>0)el.stepUp();else el.stepDown();el.dispatchEvent(new Event('input'))}
+     return
+   }
+   if(code==='Enter'&&!el.matches('input[type=checkbox]')){e.preventDefault();remoteFocus('ArrowDown');return}
+ }
+ if(settings.tv&&code==='Enter'&&(!textField||e.target.matches('input[type=checkbox]'))){
+   e.preventDefault();if(!e.repeat)tvConfirm(e.target);return
+ }
+ if(direction&&(!textField||((numeric||settings.tv)&&['ArrowUp','ArrowDown'].includes(code)))){e.preventDefault();remoteFocus(code);return}
+ if(e.repeat||textField||e.target.matches?.('button,[role="button"]'))return;
  if(page==='menu'&&!modal&&code==='Enter'&&track){e.preventDefault();startGame()}
 });
+
 document.addEventListener('keyup',e=>{
  const code=remoteKey(e);held.delete(code);if(!session)return;let l=DIFF[session.diff].codes.indexOf(code);if(l<0&&session.lanes===2)l=['ArrowLeft','ArrowRight'].indexOf(code);if(l>=0){e.preventDefault?.();releaseLane(l,'k:'+code)}
 });
@@ -1030,7 +1383,7 @@ showResult=function(){
 };
 const oldSettings=openSettings;openSettings=function(from='menu'){
  oldSettings(from);let el=document.createElement('div');el.className='setting';el.innerHTML='<label>Призрак рекорда <input type="checkbox" id="ghosttoggle" '+(settings.ghost?'checked':'')+'></label><small>Сравнение с твоим лучшим прохождением; отключение не меняет счёт.</small>';
- $('dialog').insertBefore(el,$('dialog').querySelector('.dialogrow'));$('ghosttoggle').onchange=e=>{settings.ghost=e.target.checked;saveSettings()};let cue=document.createElement('div');cue.className='setting';cue.innerHTML='<label>Звук отсчёта <input type="checkbox" id="countinsound" '+(settings.countInSound?'checked':'')+'></label><small>Четыре тихих удара перед началом трека.</small>';$('dialog').insertBefore(cue,$('dialog').querySelector('.dialogrow'));$('countinsound').onchange=e=>{settings.countInSound=e.target.checked;saveSettings()};
+ $('dialog').insertBefore(el,$('dialog').querySelector('.dialogrow'));$('ghosttoggle').onchange=e=>{settings.ghost=e.target.checked;saveSettings()};let cue=document.createElement('div');cue.className='setting';cue.innerHTML='<label>Звук отсчёта <input type="checkbox" id="countinsound" '+(settings.countInSound?'checked':'')+'></label><small>Четыре тихих удара перед началом трека.</small>';$('dialog').insertBefore(cue,$('dialog').querySelector('.dialogrow'));$('countinsound').onchange=e=>{settings.countInSound=e.target.checked;saveSettings()};addLiteSetting();
 };
 const baseGotoMenu=gotoMenu;gotoMenu=function(){baseGotoMenu();$('bossinfo').hidden=true};
 showHelp=function(){
@@ -1074,8 +1427,39 @@ function disk(c,x,y,r,color){r=Math.max(1,Math.round(r));for(let dy=-r;dy<=r;dy+
 function cross(c,x,y,r,col){rect(c,x-r,y,2*r+1,1,col);rect(c,x,y-r,1,2*r+1,col)}
 function label(txt,x,y,size,color='#f5ecd4',align='center',weight=700){ctx.font=weight+' '+Math.round(size)+'px ui-monospace, monospace';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle='#080b12';ctx.fillText(txt,x+1,y+2);ctx.fillStyle=color;ctx.fillText(txt,x,y)}
 function miniCanvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
-function resize(){W=Math.max(1,cv.clientWidth);H=Math.max(1,cv.clientHeight);DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=false;artCache.clear()}
-window.addEventListener('resize',resize);resize();
+// Keep interface text at native CSS resolution. Cap the animated surface only.
+let stillArt=null;
+function resize(){
+ let cssW=Math.max(1,cv.clientWidth),cssH=Math.max(1,cv.clientHeight);
+ const logical=settings.tv?Math.min(1,1280/cssW,720/cssH):1;
+ const w=Math.round(cssW*logical),h=Math.round(cssH*logical);
+ const light=settings.lite||!!session?.reduced;
+ const d=lowCost()?Math.min(1,(light?960:1280)/w,(light?540:720)/h):Math.min(2,window.devicePixelRatio||1);
+ needResize=false;
+ if(W===w&&H===h&&DPR===d&&cv.width===Math.round(w*d)&&cv.height===Math.round(h*d))return;
+ if(W!==w||H!==h)artCache.clear();
+ W=w;H=h;DPR=d;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=false;needPaint=true;stillArt=null
+}
+function scheduleResize(){needResize=true}
+window.addEventListener('resize',scheduleResize);
+if(typeof ResizeObserver==='function')new ResizeObserver(scheduleResize).observe(cv);
+resize();
+function measureCadence(s,stamp){
+ if(!s.windowStart){s.windowStart=stamp;s.sampleFrames=0;return}
+ const span=stamp-s.windowStart;
+ s.sampleFrames++;
+ if(span<1600)return;
+ if(span<3000){
+   s.sampleFps=s.sampleFrames*1000/span;
+   if(s.tv&&!s.reduced&&!settings.lite){
+     s.slowSpans=s.sampleFps<40?(s.slowSpans||0)+1:0;
+     if(s.slowSpans>=2){s.reduced=reducedThisVisit=true;needResize=true}
+   }
+ }
+ s.windowStart=stamp;s.sampleFrames=0
+}
+
 // Original scenery tiles. Individual silhouettes differentiate the worlds rather than palette swaps.
 function ridge(c,w,horizon,amp,seed,col){
  let x=0,step=Math.max(3,Math.floor(w/55)),points=[[0,horizon+4]];
@@ -1176,7 +1560,7 @@ function drawBackdrop(c,w,h,sc,variant=false){
   else {rect(c,xx-s*.17,yy-s*.78,s*.34,s*.78,sc.ink);rect(c,xx-s*.1,yy-s*.68,s*.2,s*.27,sc.accent);rect(c,xx-s*.24,yy-s*.78,s*.48,1,sc.light)}
  }
 }
-function getArt(index,variant=false){let pixel=Math.max(2,Math.min(4,Math.round(Math.min(W,H)/210))),w=Math.ceil(W/pixel),h=Math.ceil(H/pixel),key=index+'|'+variant+'|'+w+'|'+h;if(artCache.has(key))return artCache.get(key);
+function getArt(index,variant=false){let pixel=lowCost()?Math.max(2,Math.ceil(Math.min(W,H)/190)):Math.max(2,Math.min(4,Math.round(Math.min(W,H)/210))),w=Math.ceil(W/pixel),h=Math.ceil(H/pixel),key=index+'|'+variant+'|'+w+'|'+h;if(artCache.has(key))return artCache.get(key);
  let c=miniCanvas(w,h),g=c.getContext('2d',{alpha:false});drawBackdrop(g,w,h,WORLDS[index],variant);if(artCache.size>=8)artCache.delete(artCache.keys().next().value);artCache.set(key,c);return c}
 function themeThumb(c,i){const g=c.getContext('2d');drawBackdrop(g,c.width,c.height,WORLDS[i],false)}
 // Sprite painter: one 48x48 pixel grid, unified ink and shared proportions.
@@ -1258,6 +1642,9 @@ function geometry(){
  if(session?.boss)top=Math.max(top,H*.35);
  let width=Math.min(W*(mobile?.94:flat?.48:.61),H*(mobile?1.08:isTV?1.25:.95),isTV?1000:760);
  if(flat)width=Math.min(width,lanes===2?Math.min(W*.94,550):Math.min(W*.94,680));if(page==='menu'){cx=W*.50;top=H*.37;hit=H*.89;width=Math.min(W*.66,H*.90,820)}
+ if(isTV&&page!=='menu'){
+  top=H*(session.boss?.275:.205);hit=H*.75;width=Math.min(W*.46,H*.86);
+ }
  return {cx,top,hit,width,lanes,flat,near:flat?1:.43,depth:Math.max(40,hit-top)}
 }
 function proj(g,z){return {y:g.top+g.depth*z,scale:g.flat?1:lerp(g.near,1,z)}}
@@ -1282,7 +1669,7 @@ function drawRoad(g,sc,t,pulse,approach){
 }
 function drawPads(g,t){
  let lw=g.width/g.lanes;for(let i=0;i<g.lanes;i++){let x=laneCenter(g,i,1),col=colorFor(g,i),lit=session?.laneFX[i]||0,down=session?.inputs[i]?.size||session?.activeHolds[i]?.autoHold;
-  let w=lw*.84,h=clamp(lw*.16,18,30);rect(ctx,x-w/2-2,g.hit-h/2-2,w+4,h+4,'#0a0d16');rect(ctx,x-w/2,g.hit-h/2,w,h,down||lit>.4?mixColor('#252c3c',col,.35):'#252d39');rect(ctx,x-w/2,g.hit-h/2,w,2,col);rect(ctx,x-w/2,g.hit+h/2-2,w,2,col);rect(ctx,x-w/2,g.hit-h/2,2,h,col);rect(ctx,x+w/2-2,g.hit-h/2,2,h,col);
+  let w=lw*.84,h=session.tv?clamp(g.depth*.061,15,28)*1.30+6:clamp(lw*.16,18,30);rect(ctx,x-w/2-2,g.hit-h/2-2,w+4,h+4,'#0a0d16');rect(ctx,x-w/2,g.hit-h/2,w,h,down||lit>.4?mixColor('#252c3c',col,.35):'#252d39');rect(ctx,x-w/2,g.hit-h/2,w,2,col);rect(ctx,x-w/2,g.hit+h/2-2,w,2,col);rect(ctx,x-w/2,g.hit-h/2,2,h,col);rect(ctx,x+w/2-2,g.hit-h/2,2,h,col);
   if(down)rect(ctx,x-w/2+3,g.hit-h/2+3,w-6,h-6,rgba(col,.17))
  }
 }
@@ -1294,7 +1681,7 @@ function drawHitLine(g){
 function drawNote(g,n,t,approach){
  const hold=Number.isFinite(n.end)&&n.end>n.t+.15,active=n.state===5,head=position(g,active?t:n.t,t,approach),tail=hold?position(g,n.end,t,approach):null;
  if(head.raw<-.03&&!active||head.raw>1.17&&!active&&!hold||hold&&n.end<t-.22)return;
- const x=laneCenter(g,n.lane,head.z),y=head.y,col=colorFor(g,n.lane),lw=g.width/g.lanes*head.scale,w=lw*.72,hh=clamp(g.depth*.061,15,28)*head.scale;
+ const x=laneCenter(g,n.lane,head.z),y=head.y,col=colorFor(g,n.lane),lw=g.width/g.lanes*head.scale,w=lw*.72,hh=clamp(g.depth*.061,15,28)*(session.tv?1.30:1)*head.scale;
  // Note's white center mark aligns exactly with the receptor line. All notes have squared pixel-cut corners.
  if(hold&&tail.y<y){
   const tx=laneCenter(g,n.lane,tail.z),ty=tail.y,hw=w*.30,tw=g.width/g.lanes*tail.scale*.22;
@@ -1323,13 +1710,27 @@ function effectPixel(c,e,x,y,r,alpha,seed=0){
  else if(k==='ember'){rect(c,x-r*.5,y-r,Math.max(1,r),r*1.4,col)}
  else cross(c,x,y,r,col)
 }
+function drawTvKey(g,i,lw,pressed){
+ const side=i===0?-1:1,col=colorFor(g,i),size=Math.min(H*.073,W*.05),cx=g.cx+side*(g.width*.5+size*.87),cy=g.hit;
+ const left=cx-size*.50,top=cy-size*.5;
+ rect(ctx,left-2,top-2,size+4,size+4,'#0c101b');
+ rect(ctx,left,top,size,size,col);rect(ctx,left+2,top+2,size-4,size-4,pressed?col:'#151c2a');
+ const ink=pressed?'#111829':col;
+ if(tvInput==='pad')label(i===0?'L1':'R1',cx,cy,size*.45,ink);
+ else{
+  const d=Math.max(2,Math.round(size/13));
+  rect(ctx,cx-d*3.4,cy-d,7*d,2*d,ink);
+  for(let j=0;j<4;j++)for(let v of [-1,1])rect(ctx,cx+side*(3-j)*d-d,cy+v*j*d-d,2*d,2*d,ink)
+ }
+}
 function drawHands(g,t,pulse){
  let s=session,lw=g.width/g.lanes,eq=s.equip||equipped(),ascended=s.setBonus&&s.combo>=30;
  for(let i=0;i<g.lanes;i++){let x=laneCenter(g,i,1),down=s.inputs[i].size>0||s.activeHolds[i]?.autoHold,hit=t-s.danceHit[i],pressed=down||hit>=0&&hit<.085;
   let size=Math.min(lw*.72,H*.195,W<660?120:140),baseY=g.hit+Math.max(26,Math.min(40,H*.046)),y=baseY+(pressed?-3:0)+(t<0&&settings.fx?Math.sin((t+3)*8+i)*3:0);
   // Sprite remains completely below fixed receptor, even on a small landscape screen.
-  size=Math.max(25,Math.min(size,H-y-22));ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite(eq,pressed?1:0,ascended,i%2===1),Math.round(x-size/2),Math.round(y),Math.round(size),Math.round(size));
-  let key=s.tv?(i===0?'←':'→'):DIFF[s.diff].keys[i];label(key,x,Math.min(H-25,y+size+7),Math.max(12,Math.min(20,lw*.10)),colorFor(g,i),'center',800);
+  size=Math.max(25,Math.min(size,H-y-(s.tv&&W>H?H*.058:22)));ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite(eq,pressed?1:0,ascended,i%2===1),Math.round(x-size/2),Math.round(y),Math.round(size),Math.round(size));
+  if(s.tv&&W>H)drawTvKey(g,i,lw,pressed||s.laneFX[i]>.35);
+  else label(s.tv?(i===0?'←':'→'):DIFF[s.diff].keys[i],x,Math.min(H-25,y+size+7),Math.max(12,Math.min(20,lw*.10)),colorFor(g,i),'center',800);
  }
 }
 function drawEffects(g,dt,t){
@@ -1342,16 +1743,16 @@ function drawEffects(g,dt,t){
 function drawFeedback(g,t){
  const s=session;
  for(let i=0;i<s.lanes;i++){let f=s.laneFeedback[i];if(!f)continue;let age=t-f.t;if(age<0||age>.43&&!s.activeHolds[i])continue;
-  const x=laneCenter(g,i,1),isHold=s.activeHolds[i]?.state===5;let msg=isHold&&f.kind==='hold'?'ДЕРЖИ':f.msg;
+  const x=laneCenter(g,i,1),isHold=s.activeHolds[i]?.state===5;let msg=isHold&&f.kind==='hold'?(s.activeHolds[i].autoHold?'АВТО':'ДЕРЖИ'):f.msg;
   if(f.kind==='tap'||f.kind==='extra'){const last=f.error;if(f.kind==='tap'&&Math.abs(last)>.045)msg+=' '+(last>0?'+':'−')+Math.round(Math.abs(last)*1000);}
-  label(msg,x,g.hit+12,clamp(g.width/g.lanes*.095,10,17),f.color,'center',800)
+  label(msg,x,g.hit+(s.tv?Math.min(35,Math.max(21,H*.04)):12),clamp(g.width/g.lanes*.095,10,session.tv?19:17),f.color,'center',800)
  }
- if(s.combo>1){let topY=g.top-12;if(s.boss)topY=g.top-8;label('×'+s.combo,g.cx,topY,clamp(H*.034,17,29),s.combo>=100?'#f8dca0':'#dddddf','center',900)}
+ if(s.combo>1&&!(s.tv&&W>H)){let topY=g.top-12;if(s.boss)topY=g.top-8;label('×'+s.combo,g.cx,topY,clamp(H*.034,17,29),s.combo>=100?'#f8dca0':'#dddddf','center',900)}
  // A ghost is discreet: comparative score and small dots beside pads, never competing notes.
  if(settings.ghost&&s.ghost){
   const trace=s.ghost.trace;
   while(s.ghostIndex<trace.length&&trace[s.ghostIndex][0]<=t*1000){let ev=trace[s.ghostIndex++];s.ghostScore=ev[1];if(ev[2]<s.lanes)s.ghostFlashes[ev[2]]=ev[0]/1000}
-  let delta=s.score-s.ghostScore;label('ПРИЗРАК '+(delta>=0?'+':'−')+num(Math.abs(delta)),g.cx,g.hit+Math.max(30,H*.048),clamp(W*.023,10,14),delta>=0?'#b9dcbf':'#a8b7d5');
+  let delta=s.score-s.ghostScore;label('ПРИЗРАК '+(delta>=0?'+':'−')+num(Math.abs(delta)),g.cx,g.hit+Math.max(30,H*(s.tv?.094:.048)),clamp(W*.023,10,14),delta>=0?'#b9dcbf':'#a8b7d5');
   for(let i=0;i<s.lanes;i++){let age=t-s.ghostFlashes[i];if(age>=0&&age<.13){let x=laneCenter(g,i,1),lw=g.width/g.lanes;rect(ctx,x+lw*.37,g.hit+11,4,4,'#b3bdeb')}}
  }
 }
@@ -1367,7 +1768,7 @@ function chooseScene(t){
 function drawLivingWorld(g,sc,t,pulse,variant){
  if(!settings.fx)return;let p=Math.max(0,pulse),kind=sc.kind,HZ=H*.4;
  // Beat-dependent local windows, floating embers, falling petals, reflections, runic lights.
- for(let i=0;i<36;i++){let speed=(12+hash(i+19)*24),xx=hash(i+WORLDS.indexOf(sc)*512)*W,yy=((hash(i*9+7)*H+t*speed)%H+H)%H,side=(xx<g.cx?-1:1);
+ for(let i=0;i<(lowCost()?10:36);i++){let speed=(12+hash(i+19)*24),xx=hash(i+WORLDS.indexOf(sc)*512)*W,yy=((hash(i*9+7)*H+t*speed)%H+H)%H,side=(xx<g.cx?-1:1);
   if(yy>g.top&&Math.abs(xx-g.cx)<g.width*.5*Math.max(.22,(yy-g.top)/g.depth)+10)continue;
   let size=1+Math.floor(hash(i+99)*2)+Math.round(p*.7),col=rgba(sc.light,.17+hash(i+42)*.26+p*.17);
   if(kind==='city'||kind==='storm'){stroke(ctx,xx,yy,xx-2,yy+7,col,1)}else if(kind==='garden'||kind==='forest'){rect(ctx,xx+Math.sin(t+i)*10,yy,size+1,size,col)}else rect(ctx,xx,yy,size,size,col)
@@ -1383,13 +1784,28 @@ function drawLivingWorld(g,sc,t,pulse,variant){
   else {let r=H*.035;polygon(ctx,[[x-r*2,y],[x-r,y-r*.65],[x,y],[x+r,y-r*.65],[x+r*2,y],[x+r*.75,y+r*.30],[x,y+r*.20],[x-r*.75,y+r*.30]],mixColor(sc.ink,sc.mid,.4));rect(ctx,x-2,y,4,2,sc.light)}
  }
 }
-let bossBuffer=null;function drawBoss(g,world,t,pulse){
- let s=session,b=s.boss,phase=phaseOf(s,t),sc=WORLDS[b.world],size=Math.min(W*.23,H*.19,145),x=g.cx,y=g.top-size*.49+Math.sin(t*1.3)*2;
- // Keep the boss behind the top of the highway, always clear of note receptors.
- let c=bossBuffer||(bossBuffer=miniCanvas(72,72)),q=c.getContext('2d');q.clearRect(0,0,72,72);bossArt(q,sc,b,36,36,61,phase,pulse,s.bossDamage/Math.max(1,s.chart.length));ctx.imageSmoothingEnabled=false;ctx.drawImage(c,x-size/2,y-size/2,size,size);
- $('bossinfo').hidden=false;$('bossname').textContent=b.name;
- let damage=s.bossDamage/Math.max(1,s.chart.length*b.threshold);$('bosshp').style.width=(100-clamp(damage*100,0,100))+'%';$('bosshp').style.background=b.color;$('bossphase').textContent=b.phases[phase]+' · '+b.tips[phase];
+let bossBuffer=null,bossImageKey='';
+function drawBoss(g,world,t,pulse){
+ const s=session,b=s.boss,phase=phaseOf(s,t),sc=WORLDS[b.world],tv=s.tv&&W>H;
+ const size=tv?H*.196:Math.min(W*.23,H*.19,145),x=g.cx,y=g.top-size*.49+Math.sin(t*1.3)*2-(tv?H*.068:0);
+ const c=bossBuffer||(bossBuffer=miniCanvas(72,72));
+ const amount=s.bossDamage/Math.max(1,s.chart.length),step=lowCost()?Math.round(pulse*5)/5:pulse;
+ const key=b.id+'|'+phase+'|'+(amount>.5)+'|'+(phase||b.shape==='clock'?step:0);
+ if(bossImageKey!==key){
+  const q=c.getContext('2d');q.clearRect(0,0,72,72);bossArt(q,sc,b,36,36,61,phase,step,amount);bossImageKey=key
+ }
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(c,x-size/2,y-size/2,size,size);
+ if(s.shownPhase!==phase||$('bossinfo').hidden){
+  $('bossinfo').hidden=false;setHudText('bossname',b.name);
+  $('bosshp').style.background=b.color;
+  setHudText('bossphase',b.phases[phase]+' · '+b.tips[phase]);s.shownPhase=phase
+ }
+ if(s.shownDamage!==s.bossDamage){
+  const damage=s.bossDamage/Math.max(1,s.chart.length*b.threshold);
+  $('bosshp').style.transform='scaleX('+(1-clamp(damage,0,1))+')';s.shownDamage=s.bossDamage
+ }
 }
+
 function finale(g,sc,timestamp){
  const s=session;if(s.resultOpened)return;let p=clamp((timestamp-s.endStarted)/1050,0,1);
  rect(ctx,0,0,W,H,'rgba(9,12,23,'+(p*.45)+')');let x=g.cx,y=H*.43,r=Math.min(W,H)*.10;
@@ -1398,10 +1814,22 @@ function finale(g,sc,timestamp){
   polygon(ctx,[[x,y-r],[x+r*.66,y],[x,y+r],[x-r*.66,y]],sc.light);polygon(ctx,[[x,y-r*.7],[x+r*.44,y],[x,y+r*.7],[x-r*.44,y]],sc.ink);cross(ctx,x,y,r*.2,sc.accent);label(s.boss?'ПОБЕДА НАД ХРАНИТЕЛЕМ':'РИТМ ЗАВЕРШЁН',x,y+r*1.45,Math.min(29,W*.045),'#e9d8a4','center',800)}
  if(p>=1){s.resultOpened=true;showResult()}
 }
+let renderedPage='',renderedSession=null;
 function gameFrame(timestamp){
- // Use the Web Audio clock, not frame count, for both judgment and animation.
- pollGamepad();const dt=clamp((timestamp-(frameTime||timestamp))/1000,0,.05);frameTime=timestamp;if(W!==cv.clientWidth||H!==cv.clientHeight)resize();
- let s=session,t=page==='menu'||page==='starting'&&!s?timestamp/1000:page==='result'?s.finalTime:page==='paused'?pausedRaw-audibleLatency()-settings.offset/1000:songTime();
+ pollGamepad();
+ const dt=clamp((timestamp-(frameTime||timestamp))/1000,0,.05);
+ frameTime=timestamp;
+ if(renderedSession!==session)needResize=needPaint=true;
+ if(needResize)resize();
+ const idle=page==='menu'||page==='paused'||(page==='result'&&session?.resultOpened);
+ // Static TV menus and dialogs don't need a full-screen background pass every frame.
+ if(lowCost()&&idle&&!needPaint&&page===renderedPage&&session===renderedSession){
+  requestAnimationFrame(gameFrame);return
+ }
+ needPaint=false;renderedPage=page;renderedSession=session;
+ if(session&&page==='playing'&&session.tv)measureCadence(session,timestamp);
+
+ let s=session,t=page==='menu'||page==='starting'&&!s?timestamp/1000:page==='result'?s.finalTime:songTime();
  if(page==='playing'&&s){
   expireNotes(t);if(s.challenge&&s.hp<=0){finishGame(true,t);t=s.finalTime}else if(t>track.buffer.duration+HIT_WINDOW+.30){finishGame(false);t=s.finalTime}
  }
@@ -1413,35 +1841,48 @@ function gameFrame(timestamp){
   if(active){let b=track.analysis.grid||track.analysis.beats,bi=s.beatIndex||0;while(bi<b.length&&b[bi][0]<=t){s.beatFlash=Math.max(s.beatFlash,.86);bi++}s.beatIndex=bi}
   pulse=settings.fx?s.beatFlash:0;if(active){s.beatFlash*=Math.exp(-dt*7);for(let i=0;i<s.lanes;i++){s.laneFX[i]*=Math.exp(-dt*14);s.laneMiss[i]*=Math.exp(-dt*5)}}
  }else pulse=settings.fx?Math.pow(1-((timestamp/550)%1),3)*.45:0;
- if(world.prev!==null&&world.mix<1&&settings.fx){ctx.drawImage(getArt(world.prev,world.prevVariant),0,0,W,H);ctx.save();ctx.globalAlpha=world.mix;ctx.drawImage(getArt(world.index,world.variant),0,0,W,H);ctx.restore()}
- else ctx.drawImage(getArt(world.index,world.variant),0,0,W,H);
+ const quiet=active&&s.tv&&W>H&&(settings.lite||s.reduced);
+ const blend=world.prev!==null&&world.mix<1&&settings.fx;
+ const art=getArt(world.index,world.variant);
+ const partial=quiet&&!blend&&stillArt===art;
+ if(partial){
+  // The moving strips, boss and hit FX all fit within this area on a landscape TV.
+  const pad=Math.floor(W*.135);
+  ctx.save();ctx.beginPath();ctx.rect(pad,0,W-2*pad,H);ctx.clip();
+ }
+ stillArt=quiet&&!blend?art:null;
+ if(blend){ctx.drawImage(getArt(world.prev,world.prevVariant),0,0,W,H);ctx.save();ctx.globalAlpha=world.mix;ctx.drawImage(art,0,0,W,H);ctx.restore()}
+ else ctx.drawImage(art,0,0,W,H);
  if(active&&t>=0){if(s.lastScene!==world.index){s.lastScene=world.index;s.chapterAt=t;s.visitedWorlds.add(sc.id);s.eventAt=t+Math.max(1,3+hash(world.index+t)*5)}}
- drawLivingWorld(g,sc,Math.max(0,t),pulse,world.variant);
- if(s&&s.boss&&page!=='menu')drawBoss(g,world,t,pulse);else $('bossinfo').hidden=true;
+ if(!quiet)drawLivingWorld(g,sc,Math.max(0,t),pulse,world.variant);
+ if(s&&s.boss&&page!=='menu')drawBoss(g,world,t,pulse);else if(!$('bossinfo').hidden)$('bossinfo').hidden=true;
  drawRoad(g,sc,t,pulse,approach);if(settings.fx&&s&&pulse>.03){for(let side of [-1,1]){let x=g.cx+side*g.width*.5;rect(ctx,x-2,g.hit-12,4,24,rgba(sc.light,pulse*.8));}}
  if(s&&page!=='menu'){
   drawPads(g,t);
   let start=s.drawIndex||0;while(start>0&&(s.chart[start-1].end||s.chart[start-1].t)>=t-.3)start--;while(start<s.chart.length&&(s.chart[start].end||s.chart[start].t)<t-.3)start++;s.drawIndex=start;
   let end=start;while(end<s.chart.length&&s.chart[end].t<=t+approach+.08)end++;for(let i=end-1;i>=start;i--){let n=s.chart[i];if(n.state===0||n.state===5)drawNote(g,n,t,approach)}
   if(settings.fx)drawEffects(g,active?dt:0,t);drawHitLine(g);drawHands(g,t,pulse);if(page!=='result')drawFeedback(g,t);
-  if(t<0&&page==='playing'){let c=s.countIn||{period:.5,phase:0},waiting=t<c.phase-4*c.period,beat=clamp(Math.ceil((c.phase-t)/c.period),1,4),y=g.top-(s.boss?6:23);label(waiting?'ПРИГОТОВЬСЯ':'ОТСЧЁТ · '+beat,g.cx,y,clamp(H*.023,13,22),'#efdbab','center',800);for(let i=0;i<4;i++){let x=g.cx-25+i*14;rect(ctx,x,y+11,8,2,!waiting&&i<5-beat?'#e4ca94':'#545565')}}else if(t>=0&&t<.22&&page==='playing'&&settings.fx){stroke(ctx,g.cx-g.width*.48,g.hit+7,g.cx+g.width*.48,g.hit+7,'#e4ca94',2)}
+  if(active&&s.tv&&s.resumeFloor!=null){
+   label('ПРОДОЛЖАЕМ',g.cx,g.hit-g.depth*.45,clamp(H*.034,17,26),'#fff1c8');
+  }else if(t<0&&page==='playing'){let c=s.countIn||{period:.5,phase:0},waiting=t<c.phase-4*c.period,beat=clamp(Math.ceil((c.phase-t)/c.period),1,4),y=g.top-(s.tv?20:s.boss?6:23);label(waiting?'ПРИГОТОВЬСЯ':'ОТСЧЁТ · '+beat,g.cx,y,clamp(H*.023,13,22),'#efdbab','center',800);for(let i=0;i<4;i++){let x=g.cx-25+i*14;rect(ctx,x,y+11,8,2,!waiting&&i<5-beat?'#e4ca94':'#545565')}}else if(t>=0&&t<.22&&page==='playing'&&settings.fx){stroke(ctx,g.cx-g.width*.48,g.hit+7,g.cx+g.width*.48,g.hit+7,'#e4ca94',2)}
   if(active&&t>=.25&&t-s.chapterAt<1.6&&!s.boss){label(sc.name+(world.variant?' · ECLIPSE':''),g.cx,g.top-24,clamp(W*.025,11,19),sc.light)}
-  if(page==='playing')updateHUD();if(page==='result')finale(g,sc,timestamp);
+  if(page==='playing')updateHUD(false,t);if(page==='result')finale(g,sc,timestamp);
  }else if(page==='menu'){
   // Deliberately keep the menu scenic and quiet: the real interface overlays the environment.
   rect(ctx,0,0,W,H,'rgba(7,10,18,.12)');
  }
+ if(partial)ctx.restore();
  requestAnimationFrame(gameFrame)
 }
 // Input: lower half has generous lane hitboxes. Pointer timestamps and independent IDs
 // are used, so chords/holds work with multitouch; release always goes to the original lane.
 cv.addEventListener('pointerdown',e=>{
  if(page!=='playing'||!session)return;e.preventDefault();
- const b=cv.getBoundingClientRect(),g=geometry(),x=e.clientX-b.left,y=e.clientY-b.top;
+ const b=cv.getBoundingClientRect(),g=geometry(),x=(e.clientX-b.left)*W/b.width,y=(e.clientY-b.top)*H/b.height;
  if(y<g.top||y>H)return;let z=clamp((y-g.top)/g.depth,0,1),width=g.width*proj(g,z).scale;
  if(y>=g.hit-45)width=W<660?W:g.width*1.10;
  let l=Math.floor((x-(g.cx-width/2))/width*g.lanes);
- if(l>=0&&l<g.lanes){const id=e.pointerId??0;if(pointers.has(id))return;pointers.set(id,l);try{cv.setPointerCapture?.(id)}catch{}pressLane(l,'p:'+id,e.timeStamp)}
+ if(l>=0&&l<g.lanes){if(session.tv){remoteHit(l,e.timeStamp);return}const id=e.pointerId??0;if(pointers.has(id))return;pointers.set(id,l);try{cv.setPointerCapture?.(id)}catch{}pressLane(l,'p:'+id,e.timeStamp)}
 });
 function endPointer(e){const id=e.pointerId??0,l=pointers.get(id);if(l===undefined)return;pointers.delete(id);releaseLane(l,'p:'+id)}
 cv.addEventListener('pointerup',endPointer);cv.addEventListener('pointercancel',endPointer);cv.addEventListener('lostpointercapture',endPointer);
@@ -1452,8 +1893,12 @@ $('demotrack').onclick=()=>{
  openModal('levels','<h2>Готовые треки</h2><p>Оригинальная музыка Beatlands. Уровни строятся по реальным акцентам.</p><div class="level-picker">'+BUILTIN_LEVELS.map((l,i)=>'<button data-level="'+i+'" class="level-card"><span class="level-art"><canvas width="64" height="64" data-levelart="'+i+'"></canvas></span><span class="level-label"><b>'+l.title+'</b><small>'+l.style+'</small></span><strong>▶</strong></button>').join('')+'</div><button id="levelsclose" class="wide">Назад</button>');
  for(let c of $('dialog').querySelectorAll('[data-levelart]'))themeThumb(c,[1,6,2,1,6,16][+c.dataset.levelart]??0);for(let b of $('dialog').querySelectorAll('[data-level]'))b.onclick=()=>loadBuiltIn(BUILTIN_LEVELS[+b.dataset.level]);$('levelsclose').onclick=closeModal;
 };
-$('tv-toggle').onclick=()=>{settings.tv=!settings.tv;syncSettings()};$('mytracks').onclick=openMusicSearch;$('challenge').onclick=()=>{settings.challenge=!settings.challenge;syncSettings()};$('inventory').onclick=()=>openShop();$('bosslevels').onclick=openBosses;
-initMusicDB();syncSettings();updateProfileHUD();if(settings.tv)$('demotrack').focus();requestAnimationFrame(gameFrame);
+$('tv-toggle').onclick=()=>{
+ settings.tvManual=settings.tv=!settings.tv;tvConfirmed=reducedThisVisit=false;
+ settings.lite=settings.tv?settings.tvLite:settings.normalLite;syncSettings();
+ focusControl(settings.tv?$('demotrack'):$('tv-toggle'));
+};$('mytracks').onclick=openMusicSearch;$('challenge').onclick=()=>{settings.challenge=!settings.challenge;syncSettings()};$('inventory').onclick=()=>openShop();$('bosslevels').onclick=openBosses;
+initMusicDB();syncSettings();updateProfileHUD();if(settings.tv)focusControl($('demotrack'));requestAnimationFrame(gameFrame);
 
 </script>
 </body></html>
